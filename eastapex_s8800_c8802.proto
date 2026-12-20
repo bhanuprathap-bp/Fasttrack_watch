@@ -1,0 +1,187 @@
+//协议版本号: V1.0.0
+//服务UUID：8800  特征值UUID:8802 , 小数据通道，固件主动发起通信
+// 	说明：（结构名开头字母: u代表固件单向发往上位机，d代表上位机单向发往固件，ud代表上位机与固件双向通信该结构）
+//	流程：固件根据每个id的 业务需求发送write request或read  request，上位机对于发送respond。
+
+syntax = "proto3";
+option java_package = "proto2java";
+//id = 2000: 上位机统一回应协议
+//	write request：（固件--->上位机 id：2004/2005...）	respond：(上位机--->固件 id：2000)  
+//	read  request:     不支持			respond：不支持
+message d8802_respond
+{
+  uint32 request_id = 1;      //协议请求的id号
+  enum error_code      //错误码
+  {
+    success = 0;
+    fail = 1;
+  }
+  error_code e_error_code = 2;
+}
+
+
+//id = 2001 : 统一不带参数的上位机操作  
+//	write request：（固件--->上位机 id：2001）	respond：(上位机--->固件 id：2001)  
+//	read  request:     不支持			respond：不支持
+message ud8802_phone_ops
+{
+  enum ops
+  {
+    search_phone = 0;                                               //寻找手机
+    stop_search_phone = 1;                                          //停止寻找手机(固件需求)
+    connect_the_camera = 2;                                         //连接相机
+    start_taking_pictures = 3;                                      //开启拍照
+    stop_taking_pictures = 4;                                       //停止拍照
+    request_the_latest_weather = 5;                                 //请求最新天气信息
+    request_the_agps = 6;                                           //请求最新agps星历数据
+    request_the_menstrual_cycle = 7;                                //请求最新经期数据
+    big_8803data_update_finish = 8;                                 //8803大数据传输完成
+    mic_record_ready = 9;                                           //mic录音准备
+    mic_record_stop = 10;                                           //mic录音结束
+    stop_search_watch = 11;                                         //停止寻找手表(固件需求)
+    request_bt_one_key_connect = 12;                                //蓝牙一键连接请求(android)
+    app_sport_pause = 13;                                           // 手表发起：暂停app运动
+    app_sport_continue = 14;                                        // 手表发起：继续app运动
+    app_sport_end = 15;                                             // 手表发起：结束app运动
+    incoming_call_accept = 16;                                      //接听来电(android)
+    incoming_call_reject = 17;                                      //拒接来电(android)
+    not_disturb_open = 18;                                          //勿扰打开
+    not_disturb_close = 19;                                         //勿扰关闭
+    gestures_open = 20;                                             //抬手亮屏打开
+    gestures_close = 21;                                            //抬手亮屏关闭
+    bt_on = 22;                                                     //经典蓝牙BT打开
+    bt_off = 23;                                                    //经典蓝牙BT关闭
+    bt_on_and_connect = 24;                                         //经典蓝牙BT打开(已连接)
+  }
+  ops e_ops = 1;      //操作
+  enum ops_status
+  {
+    execute = 0;    //执行
+    success = 1;    //执行成功
+    fail = 2;      //执行失败
+  }
+  ops_status e_ops_status = 2;    //操作状态
+}
+
+
+//id = 2002 ：音乐查询
+//	write request：  不支持			respond：不支持  
+//	read  request:  （固件--->上位机 id：2002)	respond：(上位机--->固件 id：2003)  
+message u8802_music_request
+{
+  enum app        //查询音乐应用
+  {
+    default_type = 0;
+    apple_music = 1;
+    deeze = 2;
+    spotify = 3;
+  }
+  app e_app = 1;
+}
+
+//id = 2003 ：音乐查询回应
+//	write request：  不支持			respond：不支持  
+//	read  request:  （固件--->上位机 id：2002)	respond：(上位机--->固件 id：2003)  
+message d8802_music_respond
+{
+  enum status      //音乐播放状态
+  {
+    not_play = 0;
+    playing = 1;
+    stop_play = 2;
+  }
+  status e_status = 1;
+  uint32 volume = 2;      //音量(0~100)
+  string content = 3;      //音乐名称：最多支持128字节的utf8，字符串（大小详见对应OPTIONS文件）
+  string artist = 4;      //歌手名称：最多支持128字节的utf8，字符串（大小详见对应OPTIONS文件）
+  uint32 duration = 5;      //本歌曲总时间（单位：秒）
+  uint32 elapsedtime = 6;    //本歌曲经过时间 （单位：秒）
+}
+
+//id = 2004：音乐控制
+//	write request：（固件--->上位机 id：2004）	respond：(上位机--->固件 id：2000)  
+//	read  request:     不支持			respond：不支持
+message u8802_music_control
+{
+  enum ops        //操作
+  {
+    play_start = 0;    //开始播放
+    play_stop = 1;    //停止播放
+    previous_song = 2;    //上一首
+    next_song = 3;    //下一首
+    volume_up = 4;    //音量增加
+    volume_reduction = 5;  //音量减少
+  }
+  ops e_ops = 1;
+  uint32 volume = 2;      //音量(0~100)
+  uint32 elapsedtime = 3;    //本歌曲经过时间 （单位：秒）
+}
+
+//id = 2005： 社交回复
+//	write request：（固件--->上位机 id：2005）	respond：(上位机--->固件 id：2000)  
+//	read  request:     不支持			respond：不支持
+message u8802_android_ancs_reply
+{
+  uint32 id = 1;      //社交信息的id
+  string content = 2;      //回复的内容（大小详见对应OPTIONS文件）
+  string name = 3;      //名字
+  string num = 4;      //号码
+}
+
+
+//id = 2006 : 上传MTU值
+//	write request：（固件--->上位机 id：2006）	respond：(上位机--->固件 id：2000)  
+//	read  request:     不支持			respond：不支持
+message u8802_mtu
+{
+  uint32  mtu_value = 1;    //目前连接的mtu值
+}
+
+//id = 2007 : 实时数据（数据发送变化发送）（详细需要调用获取发数据方法）
+//	write request：（固件--->上位机 id：2007）	respond：(上位机--->固件 id：2000)  
+//	read  request:     不支持			respond：不支持
+message u8802_real_time_data
+{
+  uint32 steps = 1;        //当前总步数
+  uint32 calorie = 2;      //当前总卡路里（单位:小卡)
+  uint32 distance = 3;      //当前总距离（单位:厘米）
+  uint32 duration = 4;      //当前总运动时长(单位:秒)
+  uint32 hr = 5;        //当前心率
+  uint32 pressure = 6;      //当前压力
+  uint32 blood_oxygen = 7;    //当前血氧
+  uint32 bat_lev = 8;      //当前电量
+}
+
+//id = 2008 : App运动实时数据（根据设定的时间定时发送）
+//	write request：（固件--->上位机 id：2008）	respond：(上位机--->固件 id：2000)  
+//	read  request:     不支持			respond：不支持
+message u8802_app_sport_real_time_data
+{
+  uint32 steps = 1;        //当前运动的总步数
+  uint32 calorie = 2;      //当前运动的总卡路里（单位:小卡)
+  uint32 hr = 3;        //当前运动的心率
+  uint32 timestamp = 4;      //当前时间戳
+  uint32 distance = 5;      //当前总距离（单位:厘米）
+  uint32 count = 6;        //当前总次数（跳绳当前跳了多少下）
+  uint32 altitude = 7;      //当前海拔高度（单位:厘米）
+  uint32 pace = 8;      //当前配速（单位:s/KM）
+  uint32 stride_frequency = 9;    //当前步频（单位:s/分钟）
+}
+
+//id = 2009 : 上报启动手表测量结果【主动上报 8801=>id = 48 测量结果）】
+//	write request：（固件--->上位机 id：2009）	respond：(上位机--->固件 id：2000)  
+//	read  request:     不支持			respond：不支持
+message u8802_app_ops_data
+{
+  enum app_ops_type
+  {
+    default_type = 0;          // 默认类型 只为了满足PB规则:第一个枚举必须为0
+    hr = 1;        // 心率
+    stress = 2;        // 压力
+    blood_oxygen = 3;      // 血氧
+    breathe = 4;      // 呼吸
+  }
+  app_ops_type e_app_ops_type = 1;  //测量类型
+  uint32 value = 2;        //结果
+  uint32 status = 3;      //状态：0失败 1成功 2异常
+}

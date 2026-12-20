@@ -1,0 +1,1242 @@
+//协议版本号: V1.0.0
+//服务UUID：8800  特征值UUID:8801 , 小数据通道，上位机主动发起通信
+// 	说明：（结构名开头字母: u代表固件单向发往上位机，d代表上位机单向发往固件，ud代表上位机与固件双向通信该结构）
+//	流程：上位机根据每个id的 业务需求发送write request或read  request，固件对于发送respond。
+
+syntax = "proto3";
+option java_package = "proto2java";
+
+
+//id = 1: 手表统一回应协议
+//	write request：   (上位机--->固件 id：3/4/5...)  	respond：（固件--->上位机 id：1） 
+//	read  request:     不支持			respond：  不支持
+message u8801_respond
+{
+  uint32 request_id = 1;      //协议请求的id号
+  enum error_code        //错误码
+  {
+    success = 0;
+    fail = 1;
+    watch_in_motion = 2;  // 新增App发起运动回应状态（id=46）:手表正在运动，请结束后再开启。
+    watch_end_motion = 3;  // 新增App发起运动回应状态（id=47）:APP运动已经结束。
+    bt_on_fail_not_disturb = 4; // 经典蓝牙BT控制失败原因(id=59): 设备进入了勿扰模式
+    bt_on_fail_low_power = 5;  // 经典蓝牙BT控制失败原因(id=59): 设备低电量
+    bt_on_fail_chage = 6;    // 经典蓝牙BT控制失败原因(id=59): 设备正在充电
+  }
+  error_code e_error_code = 2;
+}
+
+//id = 2: 上位机统一读取协议(如果命令没有支持读取协议，则用统一读取协议)
+//	write request：   不支持  			respond：  不支持 
+//	read  request:     (上位机--->固件 id：3/4/5...)	respond：（固件--->上位机 id：2）
+message d8801_read
+{
+  uint32 request_id = 1;      //协议请求的id号
+  uint32 type = 2;      //附加类型
+}
+
+//通用提醒动作
+enum common_action
+{
+  no_action = 0;      //不动作
+  one_long_vibration = 1;    //单次长震
+  one_short_vibration = 2;    //单次短震
+  two_long_vibration = 3;    //两次长震
+  two_short_vibration = 4;    //两次短震
+  long_vibration = 5;      //一直长震
+  long_short_vibration = 6;    //一直长短震
+  one_ring = 7;      //单次响铃
+  two_ring = 8;      //两次响铃
+  ring = 9;        //一直响铃
+  one_vibration_ring = 10;    //一次震动+响铃
+  vibration_ring = 11;      //一直震动+响铃
+}
+
+//id = 3 ：手表信息
+//	write request：   (上位机--->固件 id：3)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：3）
+message ud8801_watch_info
+{
+  string id = 1;      //手表id：最多支持32字节的utf8，字符串（大小详见对应OPTIONS文件）
+  string type = 2;      //设备类型：最多支持32字节的utf8，字符串（大小详见对应OPTIONS文件）
+  string firmware_version = 3;    //固件版本：最多支持64字节的utf8，字符串（大小详见对应OPTIONS文件）
+  enum binding_info      //绑定信息
+  {
+    bound = 0;
+    unbound = 1;
+  }
+  binding_info e_binding_info = 4;
+  string user_id = 5;      //用户ID
+  uint32 agps_update_timestamp = 6;  //手表agps的最后更新时间，0为没更新过
+  string ble_mac_addr = 7;    //蓝牙MAC地址
+  uint32 is_wait_for_binding = 8;    //是否需要等待设备确认绑定
+  uint32  proj_settings = 9;    //项目功能列表: 0 不支持 1:支持 (固件端实现 id=44协议后才能写1)
+  uint32 lcd_full_w = 10;    //LCD表盘宽度
+  uint32 lcd_full_h = 11;    //LCD表盘高度
+  uint32 lcd_full_type = 12;    //LCD表盘类型: 0:方屏 1:圆屏
+  uint32 lcd_preview_w = 13;    //LCD表盘缩略图宽度
+  uint32 lcd_preview_h = 14;    //LCD表盘缩略图高度
+  uint32 lcd_preview_radius = 15;    //LCD表盘缩略图圆角半径
+  uint32 not_support_sn = 16;    //不支持sn号绑定手表: 0:支持 1:不支持
+  uint32 max_watch_size = 17;    //最大支持表盘内存大小（存储空间,单位KB）
+  uint32 lcd_pixel_type = 18;    //LCD像素类型: 0: RGB565 1: GXGPU_RGB888
+  uint32 num_of_alarm_supported = 19;//支持闹钟数量：0:默认支持10个  n:支持n个
+  uint32 num_of_schedule_supported = 20;  //支持日程数量：0:默认支持10个  n:支持n个
+}
+
+//id = 4 ：个人信息
+//	write request：   (上位机--->固件 id：4)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：4）
+message ud8801_user_info
+{
+  enum sex_info      //性别信息
+  {
+    male = 0;
+    female = 1;
+  }
+  sex_info e_sex_info = 1;
+  uint32 age = 2;      //年龄
+  uint32 height = 3;      //身高，单位：厘米
+  uint32 weight = 4;      //体重，单位：克
+  enum hand_info      //习惯佩戴手信息
+  {
+    left = 0;
+    right = 1;
+  }
+  hand_info e_hand_info = 5;
+
+  enum skin_color//肤色
+  {
+    skin_white = 0;//白
+    skin_white_yellow = 1;//白偏黄
+    skin_yellow = 2;//黄
+    skin_yellow_black = 3;//黄偏黑
+    skin_balck = 4;//黑
+  }
+  skin_color e_skin_color = 6;
+}
+
+//id = 5 ：时间同步信息
+//	write request：   (上位机--->固件 id：5)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：5）
+message ud8801_sync_time
+{
+  uint32 year = 1;      //年
+  uint32 month = 2;      //月
+  uint32 day = 3;      //日
+  uint32 hour = 4;      //时
+  uint32 minute = 5;      //分
+  uint32 second = 6;      //秒
+  enum hour_system
+  {
+    hour_12 = 0;
+    hour_24 = 1;
+  }
+  hour_system e_hour_system = 7;  //小时制
+  enum time_zone
+  {
+    zero = 0;
+    east = 1;
+    west = 2;
+  }
+  time_zone e_time_zone = 8;        //当前时区：0时区、东时区、西时区
+  uint32 time_zone_hour = 9;    //当前时区:时
+  uint32 time_zone_minute = 10;    //当前时区:分
+  enum sync_mode
+  {
+    normal = 0;
+    watch = 1;
+  }
+  sync_mode e_sync_mode = 11;    //同步模式：正常、同步至机芯
+}
+
+//id = 6 ：绑定操作
+//	write request：   (上位机--->固件 id：6)  		respond：（固件--->上位机 id：1） 
+//	read  request:     不支持 			respond：  不支持
+message d8801_binding_ops
+{
+  enum ops
+  {
+    normal_begin = 0;    //正常绑定开始
+    qr_code_begin = 1;    //二维码绑定开始
+    end = 2;      //绑定结束
+    time_out = 3;      //绑定超时
+  }
+  ops e_ops = 1;
+  string user_id = 2;      //用户ID
+  uint32 bind_mod = 3;      //绑定模式 0: 正常模式  1: 计步数据固定间隔存储
+  uint32 sleep_data_merge_minutes = 4;  //睡眠合并时长参数（默认值为 客户合并睡眠时长（分钟））
+}
+
+
+//id = 7 : 屏幕亮度
+//	write request：   (上位机--->固件 id：7)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：7）
+message ud8801_blacklight_level
+{
+  uint32 level = 1;      //亮度 0~100
+}
+
+//id = 8 : 屏幕自动灭屏时间
+//	write request：   (上位机--->固件 id：8)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：8）
+message ud8801_blacklight_timeout
+{
+  uint32 timeout = 1;      //自动灭屏时间,单位（秒）
+}
+
+//id = 9 ：设备电量信息
+//	write request：   (上位机--->固件 id：9)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：9）
+message u8801_bat_info
+{
+  enum status
+  {
+    normal = 0;    //正常
+    in_charging = 1;    //充电中
+  }
+  status e_status = 1;
+  uint32 level = 2;      //电量值
+}
+
+//id = 10 ：设备语言信息
+//	write request：   (上位机--->固件 id：10)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：10）
+message ud8801_language
+{
+  enum type
+  {
+    default_type = 0;    //默认
+    english = 1;    //英文
+    chinese_simplifid = 2;  //中文简体
+    chinese_traditional = 3;  //中文繁体
+    korean = 4;    //韩文
+    thai = 5;      //泰文
+    japanese = 6;    //日文
+    spanish = 7;    //西班牙文
+    francais = 8;    //法文
+    deutsch = 9;    //德文
+    italiano = 10;    //意大利文
+    polski = 11;    //波兰文
+    portuguese = 12;    //葡萄牙文
+    russian = 13;    //俄文
+    dutch = 14;    //荷兰文
+    arabic = 15;    //阿拉伯文
+    greek = 16;    //希腊文
+    hebrew = 17;    //希伯来文
+    swedish = 18;    //瑞典文
+    osmanli = 19;   //土耳其文
+    czech = 20;     //捷克语
+    indonesia = 21; //印度尼西亚文
+    melayu = 22;     //马来西亚语
+    farsi = 23;     //波斯语
+    vietnamese = 24;   //越南语
+    belarusian = 25;     //白俄罗斯语
+    hungarian = 26;     //匈牙利语
+    hindi = 27;  //印地语
+  }
+  type e_type = 1;
+  message language
+  {
+    uint32 language_name = 1;    // 支持的语言枚举值
+  }
+  repeated language s_language = 2;    // 最多支持64个（大小详见对应OPTIONS文件）
+}
+
+//id = 11 ： 统一设备单位
+//	write request：   (上位机--->固件 id：11)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：11）
+message ud8801_unit_format
+{
+  enum format
+  {
+    metric = 0;    //公制
+    british = 1;      //英制
+  }
+  format e_format = 1;
+}
+
+//id = 12 ：统一不带参数的设备操作
+//	write request：   (上位机--->固件 id：12)  		respond：（固件--->上位机 id：12） 
+//	read  request:     不支持			respond：  不支持
+message ud8801_dev_ops
+{
+  enum ops
+  {
+    restore_factory = 0;    //恢复出厂设置
+    reset = 1;      //重启设备
+    power_off = 2;    //设备关机
+    disconnect_ble = 3;    //断开蓝牙
+    entering_flight_mode = 4;  //进入飞行模式
+    light_up_the_screen = 5;  //点亮屏幕
+    turn_off_the_screen = 6;  //熄灭屏幕
+    stop_search_phone = 7;  //停止寻找手机(上位机需求)
+    enter_factory_test_mode = 8;  //进入工厂测试模式
+    exit_factory_test_mode = 9;  //退出工厂测试模式
+    start_search_watch = 10;  //寻找手表
+    stop_search_watch = 11;  //停止寻找手表
+    stop_camera = 12;    //停止相机
+    ble_sec_enc_start = 13;  //使能设备操作IOS手机弹出配对框
+    bt_msg_off = 14;    //关闭bt信息回复功能
+    bt_msg_on = 15;    //打开bt信息回复功能
+  }
+  ops e_ops = 1;
+  enum ops_status
+  {
+    execute = 0;    //执行
+    success = 1;    //执行成功
+    fail = 2;      //执行失败
+  }
+  ops_status e_ops_status = 2;    //操作状态
+}
+
+//id = 13 ：手表免打扰开关和App免打扰时间段设置
+//	write request：   (上位机--->固件 id：13)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：13）
+message ud8801_not_disturb
+{
+  uint32 sw = 1;      //App免打扰时间段开关： 0关闭 1打开
+  uint32 begin_hour = 2;    //开始时间 ：小时
+  uint32 begin_minute = 3;    //开始时间 ：分钟
+  uint32 end_hour = 4;      //结束时间 ：小时
+  uint32 end_minute = 5;    //结束时间 ：分钟
+  uint32 watch_sw = 6;      //手表免打扰开关： 0关闭 1打开
+}
+
+//id = 14 ： 家乡时区设置
+//	write request：   (上位机--->固件 id：14)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：14）
+message ud8801_home_time_zone
+{
+  message  home
+  {
+    enum time_zone
+    {
+      zero = 0;
+      east = 1;
+      west = 2;
+    }
+    time_zone e_time_zone = 1;  //家乡时区: 0时区、东时区、西时区
+    uint32 time_zone_hour = 2;  //家乡时区: 时
+    uint32 time_zone_minute = 3;  //家乡时区: 分
+    string place = 4;    //家乡名称: 最多支持96字节的utf8，字符串（大小详见对应OPTIONS文件）
+  }
+  repeated home s_home = 1;    //最多支持4个（大小详见对应OPTIONS文件）
+}
+
+//id = 15 ： 日常目标值设置
+//	write request：   (上位机--->固件 id：15)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：15）
+message ud8801_daily_goal
+{
+  message  daily
+  {
+    uint32 sw = 1;    //开关： 0关闭 1打开
+    uint32 goal = 2;    //目标值
+  }
+  daily s_step = 1;      //步数，目标值单位: 步
+  daily s_calorie = 2;      //卡路里，目标值单位: 卡
+  daily s_distance = 3;      //距离，目标值单位: 米
+  daily s_duration = 4;      //运动时长，目标值单位: 秒
+  daily s_sleep = 5;      //睡眠时长，目标值单位: 秒
+}
+
+//id = 16 : 自动睡眠监测
+//	write request：   (上位机--->固件 id：16)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：16）
+message ud8801_auto_check_sleep
+{
+  uint32 week_cycle_bit = 1;    //周期：位对应从bit0~bit6对应周日~周六，0为关闭监测功能
+  uint32 begin_hour = 2;    //开始时间 ：小时
+  uint32 begin_minute = 3;    //开始时间 ：分钟
+  uint32 end_hour = 4;      //结束时间 ：小时
+  uint32 end_minute = 5;    //结束时间 ：分钟
+}
+
+
+//id = 17 : 自动心率监测
+//	write request：   (上位机--->固件 id：17)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：17）
+message ud8801_auto_check_hr
+{
+  uint32 interval = 1;      //间隔时长：单位分钟，0为关闭监测功能
+}
+
+//id = 18 ：久坐监测
+//	write request：   (上位机--->固件 id：18)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：18）
+message ud8801_auto_check_Sedentariness
+{
+  uint32 interval = 1;      //间隔时长：单位分钟，0为关闭监测功能
+  uint32 week_cycle_bit = 2;    //周期：位对应从bit0~bit6对应周日~周六
+  uint32 begin_hour = 3;    //开始时间 ：小时
+  uint32 begin_minute = 4;    //开始时间 ：分钟
+  uint32 end_hour = 5;      //结束时间 ：小时
+  uint32 end_minute = 6;    //结束时间 ：分钟
+  uint32 step_threshold = 7;    //步数阈值 ：低于此步数则提醒久坐
+  uint32 sw = 8;      //拓展: 久坐开关 (10:关闭，11:打开)（如果手机能读到10或11，代表设备已经支持了这个开关，就不用interval来控制关闭了）
+
+  uint32 noon_sw = 9;    //午休开关
+  uint32 noon_begin_hour = 10;    //午休开始时间 ：小时
+  uint32 noon_begin_minute = 11;  //午休开始时间 ：分钟
+  uint32 noon_end_hour = 12;    //午休结束时间 ：小时
+  uint32 noon_end_minute = 13;    //午休结束时间 ：分钟
+}
+
+//id = 19 ： 社交
+//	write request：   (上位机--->固件 id：19)  		respond：（固件--->上位机 id：1） 
+//	read  request:     不支持			respond： 不支持
+message d8801_android_ancs
+{
+  uint32 id = 1;      //社交信息的id
+  enum ops
+  {
+    add = 0;      //操作：新增(来电属于新增)
+    edit = 1;      //操作：编辑此条
+    del = 2;      //操作：删除此条(来电挂断属于删除此条)
+    del_type = 3;    //操作：删除此类型全部
+    del_all = 4;      //操作：删除全部社交
+  }
+  ops e_ops = 2;
+  enum type
+  {
+    retain = 0;      //类型:  保留
+    incomingcall = 1;    //类型：来电
+    missedcall = 2;    //类型：未接来电
+    social = 4;      //类型：社交
+    schedule = 5;    //类型：日程
+    email = 6;      //类型：邮件
+    sms = 13;      //类型：短信
+    unknow = 100;    //类型：未知社交类型
+    wechat = 101;
+    qq = 102;
+    facebook = 103;
+    twitter = 104;
+    messenger = 105;
+    hangouts = 106;
+    gmail = 107;
+    viber = 108;
+    snapchat = 109;
+    whatsApp = 110;
+    instagram = 111;
+    linkedin = 112;
+    line = 113;
+    skype = 114;
+    booking = 115;
+    airbnb = 116;
+    flipboard = 117;
+    spotify = 118;
+    pandora = 119;
+    telegram = 120;
+    dropbox = 121;
+    waze = 122;
+    lift = 123;
+    slack = 124;
+    shazam = 125;
+    deliveroo = 126;
+    kakaotalk = 127;
+    pinterest = 128;
+    tumblr = 129;
+    vk = 130;
+    youtube = 131;
+    outlook = 132;
+    amazon = 133;
+    discord = 134;
+    github = 135;
+    google_maps = 136;
+    news_break = 137;
+    reddit = 138;
+    teams = 139;
+    tiktok = 140;
+    twitch = 141;
+    uber_eats = 142;
+    doordash = 143;
+    grubhub = 144;
+    instacart = 145;
+    postmates = 146;
+    zoom = 147;
+    uber = 148;
+    apple_email = 149;
+    ding_talk = 150;// 钉钉
+    alipay = 151;// 支付宝
+    true_caller = 152;
+    hotstar = 153;
+    phone_pe = 154;
+    zomato = 155;
+    dailyhunt = 156;
+    inshorts = 157;
+    jio_tv = 158;
+    yahoo = 159;
+    paytm = 160;
+    swiggy = 161;
+    calendar = 162;
+    wynk_music = 163;
+    gaana = 164;
+    flipkart = 165;
+    netflix = 166;
+    amazon_prime = 167;
+    google_pay = 168;
+    ola = 169;
+    zalo = 170;
+    book_my_show = 171;
+    make_my_trip = 172;
+    fastrack_reflex_word = 173;
+    yt_music = 174;
+    dunzo = 175;
+    google_drive = 176;
+    titan_smart_word = 177;
+  }
+  type etype = 3;
+  string title = 4;      //标题：（来电属于标题）（大小详见对应OPTIONS文件）
+  string content = 5;      //内容（大小详见对应OPTIONS文件）
+  string date = 6;      //日期（大小详见对应OPTIONS文件）
+}
+
+//id = 20 ：通用天气
+//	write request：   (上位机--->固件 id：20)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：20）
+message ud8801_weather
+{
+  enum format
+  {
+    centigrade = 0;    //摄氏度
+    fahrenheit = 1;    //华氏度
+  }
+  format e_format = 1;      //温度单位
+  int32 current_temperature = 2;    //当前温度
+  string place = 3;      //当前位置: 最多支持96字节的utf8，字符串（大小详见对应OPTIONS文件）
+  enum type      //天气状况
+  {
+    clear = 0;      //晴 （100 102 150）
+    cloudy = 1;    //多云（101 103 153 502~515）
+    gloomy = 2;    //阴（104 154 500 501 999）
+    drizzle = 3;      //阵雨（300 305 309 350）
+    moderate_rain = 4;    //强阵雨（301 306 314 399 351）
+    thunderstorm = 5;    //雷阵雨（302 303 304）
+    heavy_rain = 6;    //大雨（307 308 310 311 312 315 316 317 318）
+    sleet = 7;      //冻雨（313 404 405 406 456）
+    light_snow = 8;    //小雪（400 407 457）
+    moderate_snow = 9;    //中雪（401 408 499）
+    heavy_snow = 10;    //大雪（402 403 409 410）
+    typhoon = 11;    //台风
+    dust = 12;      //灰尘
+    sandstorm = 13;    //沙尘暴
+    fog = 14;      //雾
+    haze = 15;      //霾
+  }
+  enum air        //空气质量
+  {
+    excellent = 0;    //优
+    good = 1;      //良
+    bad = 2;      //差
+  }
+  enum rays        //紫外线强度
+  {
+    weak = 0;      //弱
+    medium = 1;    //中等
+    strong = 2;      //强
+    very_strong = 3;    //很强
+    super_strong = 4;    //超级强
+  }
+  enum moon      //月相
+  {
+    new_moon = 0;    //新月
+    waxing_crescent_moon = 1;  //峨眉月
+    quarter_moon = 2;    //上弦月
+    half_moon_1 = 3;    //盈半月
+    waxing_gibbous_moon = 4;  //盈凸月
+    full_moon = 5;    //满月
+    waning_gibbous_moon = 6;  //亏凸月
+    half_moon_2 = 7;    //亏半月
+    last_quarter_moon = 8;  //下弦月
+    waning_crescent_moon = 9;  //残月
+  }
+  message  day
+  {
+    type e_day_type = 1;    //天气状况	（日间）
+    type e_night_type = 2;    //天气状况	（夜间）
+    int32 min_temperature = 3;  //最低温度
+    int32 max_temperature = 4;  //最高温度
+    uint32 sunrise_timestamp = 5;  //日出时间 (时间戳)
+    uint32 sunset_timestamp = 6;  //日落时间 (时间戳)
+    air e_air = 7;    //空气质量
+    uint32 min_wind_power = 8;  //最低风力等级
+    uint32 max_wind_power = 9;  //最高风力等级
+    rays e_rays = 10;    //紫外线强度
+    uint32 air_humidity = 11;  //空气湿度(1~100)%
+    moon e_moon = 12;    //月相
+    uint32 cloudiness = 13;  //云量(1~100)%
+    uint32 air_grade = 14;//空气质量分数 AQI
+  }
+  repeated day s_day = 4;    //最多支持8天, 排列昨天、当天、明天、后天...（大小详见对应OPTIONS文件）
+}
+
+//id = 21 ：社交提醒开关
+//	write request：   (上位机--->固件 id：21)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：21）
+message ud8801_ancs_sw
+{
+  message ops
+  {
+    uint32 sw = 1;    //开关
+    common_action e_action = 2;  //提醒方式
+  }
+  ops s_incomingcall = 1;    //来电
+  ops s_missedcall = 2;      //未知来电
+  ops s_sms = 3;      //短信
+  ops s_social = 4;      //社交
+  ops s_email = 5;      //邮件
+  ops s_schedule = 6;      //日程
+}
+
+//id = 22 : 提醒
+//	write request：   (上位机--->固件 id：22)  		respond：（固件--->上位机 id：23） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：22）
+message ud8801_reminder
+{
+  enum ops
+  {
+    add = 0;        //操作：新增
+    edit = 1;        //操作：编辑
+    del = 2;        //操作：删除此条
+    del_remind = 3;      //操作：删除全部提醒
+    del_alarm = 4;      //操作：删除全部闹钟
+    del_remind_alarm = 5;    //操作：删除全部闹钟及提醒
+    replace_type = 6;    //操作：根据类型替换所有
+    all_in = 7;      //操作：替换所有
+  }
+  ops e_ops = 1;
+  uint32 id = 2;      //提醒id: 在write request的ops为编辑 删除此条操作中赋值，其他情况为0
+  enum type
+  {
+    alarm = 0;      //闹钟
+    sleep = 1;      //睡觉
+    sport = 2;      //运动
+    drink = 3;      //喝水
+    medicine = 4;    //吃药
+    meeting = 5;    //会议
+    user = 6;      //用户自定义
+  }
+  message index
+  {
+    type e_type = 1;
+    uint32 id = 2;    //read respond中各提醒的id，其他情况为0
+    uint32 hour = 3;
+    uint32 minute = 4;
+    uint32 year = 5;    //年
+    uint32 month = 6;    //月
+    uint32 day = 7;    //日
+    uint32 week_cycle_bit = 8;  //周期：位对应从bit0~bit6对应周日~周六
+    uint32 sw = 9;    //开关
+    uint32 sec_sw = 10;    //二次提醒开关
+    uint32 sleep_duration = 11;  //贪睡时间（单位：秒）
+    common_action e_action = 12;  //提醒方式
+    string content = 13;    //自定义内容：最多支持64字节的utf8，字符串（大小详见对应OPTIONS文件）
+  }
+  repeated index s_index = 3;    //最多20个（大小详见对应OPTIONS文件）
+  type e_type = 4;        // 类型：当ops = replace_type时需要填入
+}
+//id = 23 ：提醒回应
+//	write request：   (上位机--->固件 id：22)		respond：（固件--->上位机 id：23） 
+//	read  request:     不支持			respond：不支持
+message ud8801_reminder_respond
+{
+  enum ops_status
+  {
+    success = 0;    //执行成功
+    fail = 1;      //执行失败
+    mem_full = 2;    //超过支持的最大数量
+    time_conflict = 3;    //时间重复
+  }
+  ops_status e_ops_status = 1;    //操作状态
+  uint32 id = 2;      //提醒id: 在write request的ops为新增 编辑回应中赋值，其他情况为0
+}
+
+//id = 24 ：距离单位
+//	write request：   (上位机--->固件 id：24)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：24）
+message ud8801_distance_format
+{
+  enum format
+  {
+    kilometre = 0;    //公里
+    mile = 1;      //英里
+  }
+  format e_format = 1;
+}
+
+//id = 25 ：重量单位
+//	write request：   (上位机--->固件 id：25)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：25）
+message ud8801_weight_format
+{
+  enum format
+  {
+    kilogram = 0;    //千克
+    pound = 1;    //英镑
+  }
+  format e_format = 1;
+}
+
+//id = 26 ：心率报警门限
+//	write request：   (上位机--->固件 id：26)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：26）
+message ud8801_hr
+{
+  uint32 sw = 1;      //开关： 0关闭 1打开
+  uint32 max_hr = 2;      //心率上限值
+  uint32 min_hr = 3;      //心率下限值
+}
+
+//id = 27 ：基础卡路里开关
+//	write request：   (上位机--->固件 id：27)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：27）
+message ud8801_base_calories
+{
+  uint32 sw = 1;      //开关： 0关闭 1打开
+}
+
+//id = 28 ：抬手亮屏开关
+//	write request：   (上位机--->固件 id：28)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：28）
+message ud8801_gestures
+{
+  enum bright_src
+  {
+    close = 0;      //关闭
+    all_day = 1;    //全天开启
+    select_time = 2;    //选择时间段开启
+  }
+  bright_src e_bright_src = 1;
+  uint32 begin_hour = 2;    //开始时间 ：小时
+  uint32 begin_minute = 3;    //开始时间 ：分钟
+  uint32 end_hour = 4;      //结束时间 ：小时
+  uint32 end_minute = 5;    //结束时间 ：分钟
+}
+
+//id = 29 ：上传数据命令
+//	write request：   (上位机--->固件 id：29)  		respond：（固件--->上位机 id：1） 
+//	read  request:     不支持			respond：  不支持
+message ud8801_upload
+{
+  uint32 sport_data_req = 1;                                // 运动数据 请求
+  uint32 sleep_data_req = 2;                                // 睡眠数据 请求
+  uint32 hr_data_req = 3;                                // 心率数据 请求
+  uint32 gps_data_req = 4;                                // GPS数据 请求
+  uint32 multi_sports_data_req = 5;                               // 多运动数据 请求
+  uint32 blood_oxygen_data_data_req = 6;                    // 血氧数据 请求
+  uint32 stress_data_req = 7;                                // 压力数据 请求
+  uint32 step_freq_data_req = 8;                                // 步频数据 请求
+  uint32 step_pace_data_req = 9;                    // 配速数据 请求
+  uint32 resting_hr_data_req = 10;                  // 静态心率数据 请求
+}
+
+enum vibrate_intensity
+{
+  light = 0;    //弱
+  medium = 1;    //正常
+  strong = 2;    //强
+  not_vibrate = 3;  //不震动
+}
+
+//id = 30 ：组合命令
+//	write request：   (上位机--->固件 id：30)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：30）
+message ud8801_set_combination
+{
+  enum bat_status
+  {
+    normal = 0;      //正常
+    in_charging = 1;      //充电中
+  }
+  bat_status e_bat_status = 1;      // 充电状态
+  uint32 bat_level = 2;        // 电量值
+  uint32 auto_pressure_sw = 3;                                // 自动压力监测开关
+  uint32 auto_sedentariness_sw = 4;                              // 自动久坐监测开关
+  uint32 gestures_sw = 5;                                // 抬手亮屏设置开关
+  vibrate_intensity e_vibrate_intensity = 6;              // 震动模式
+  uint32 set_vibrate_intensity = 7;      // 是否单独设定振动模式 0:不单独设置 1:单独设置
+  enum hand_info
+  {
+    left = 0;    //左手
+    right = 1;    //右手
+  }
+  hand_info e_hand_info = 8;      //佩戴方式
+  enum unit_format
+  {
+    metric = 0;    //公制
+    british = 1;    //英制
+  }
+  unit_format e_unit_format = 9;      //单位设置
+  uint32 auto_check_hr_sw = 10;      //心率监测开关
+  uint32 not_disturb_sw = 11;      //勿扰模式开关
+  uint32 wf_id = 12;        //表盘id, (0代表在线自定义表盘，1~n，内置表盘编号)
+  string user_wf_id = 13;      //当前在线自定义表盘id
+  uint32 sleep_blood_oxygen_sw = 14;  // 睡眠血氧监测开关
+  uint32 stress_sw = 15;      // 压力监测开关
+}
+
+//id = 31 ：一级菜单设置命令
+//	write request：   (上位机--->固件 id：31)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：31）
+message ud8801_home_page
+{
+  enum type
+  {
+    page_null = 0;    //无
+    page_heart_rate = 1;    //心率
+    page_pressure = 2;    //压力
+    page_weather = 3;    //天气
+    page_music = 4;                //音乐
+    page_breath = 5;                //呼吸
+    page_sleep = 6;                //睡眠
+    page_menstrual_cycle = 7;        //生理周期
+    page_camera = 8;          //拍照
+    page_workout = 9;        //多运动模式选择
+  }
+  message  page
+  {
+    type e_type = 1;    //一级菜单类型描述
+  }
+  repeated page s_page = 1;    //当前的page，最多支持7个（大小详见对应OPTIONS文件）
+  repeated page support_page = 2;  //当前项目支持的page，最多支持7个（大小详见对应OPTIONS文件）
+}
+
+//id = 32 ：经期
+//	write request：   (上位机--->固件 id：32)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：32）
+message ud8801_menstrual_cycle
+{
+  enum type
+  {
+    safety_period_1 = 0;    //第一次安全期
+    safety_period_2 = 1;    //第二次安全期
+    menstrual = 2;    //经期
+    ovulation = 3;    //易孕期
+    ovulation_day = 4;    //排卵日
+  }
+  message  date
+  {
+    type e_type = 1;    //经期类型描述
+    uint32 time_stamp = 2;  //时间戳
+    uint32 days = 3;    //提示的天数：如果e_type是第一次安全期，days>0，则表示下一个排卵期的天数。
+    //                   如果是第二次安全期，days>0，则表示下一个经期的天数。
+    //	      如果是经期，days>0，则代表经期第几天
+    //	      如果是易孕期，days>0，则代表易孕期第几天
+  }
+  repeated date s_date = 1;    //最多支持45个（大小详见对应OPTIONS文件）
+}
+
+//id = 33 ：表盘设置
+//	write request：   (上位机--->固件 id：33)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：33）
+message ud8801_watchface
+{
+  uint32 id = 1;      //表盘id, (0代表在线自定义表盘，1~n，内置表盘编号)
+  string user_wf_id = 2;      //当前在线自定义表盘id
+  string user_wf_id_0 = 3;    //已存在线自定义表盘id0
+  string user_wf_id_1 = 4;    //已存在线自定义表盘id1
+  string user_wf_id_2 = 5;    //已存在线自定义表盘id2
+  string user_wf_id_3 = 6;    //已存在线自定义表盘id3
+  string user_wf_id_4 = 7;      //已存在线自定义表盘id4
+  string user_wf_id_5 = 8;      //已存在线自定义表盘id5
+  string user_wf_id_6 = 9;      //已存在线自定义表盘id6
+  string user_wf_id_7 = 10;    //已存在线自定义表盘id7
+  string user_wf_id_8 = 11;    //已存在线自定义表盘id8
+  string user_wf_id_9 = 12;    //已存在线自定义表盘id9
+}
+
+//id = 34 ：消息推送开关
+//	write request：   (上位机--->固件 id：34)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：34）
+message ud8801_app_sw
+{
+  enum type
+  {
+    unknow = 0;    //类型：其他社交类型
+    wechat = 1;
+    qq = 2;
+    facebook = 3;
+    twitter = 4;
+    messenger = 5;
+    hangouts = 6;
+    gmail = 7;
+    viber = 8;
+    snapchat = 9;
+    whatsApp = 10;
+    instagram = 11;
+    linkedin = 12;
+    line = 13;
+    skype = 14;
+    booking = 15;
+    airbnb = 16;
+    flipboard = 17;
+    spotify = 18;
+    pandora = 19;
+    telegram = 20;
+    dropbox = 21;
+    waze = 22;
+    lift = 23;
+    slack = 24;
+    shazam = 25;
+    deliveroo = 26;
+    kakaotalk = 27;
+    pinterest = 28;
+    tumblr = 29;
+    vk = 30;
+    youtube = 31;
+    outlook = 32;
+    amazon = 33;
+    discord = 34;
+    github = 35;
+    google_maps = 36;
+    news_break = 37;
+    reddit = 38;
+    teams = 39;
+    tiktok = 40;
+    twitch = 41;
+    uber_eats = 42;
+    doordash = 43;
+    grubhub = 44;
+    instacart = 45;
+    postmates = 46;
+    zoom = 47;
+    uber = 48;
+    apple_email = 49;
+    ding_talk = 50;// 钉钉
+    alipay = 51;// 支付宝
+    true_caller = 52;
+    hotstar = 53;
+    phone_pe = 54;
+    zomato = 55;
+    dailyhunt = 56;
+    inshorts = 57;
+    jio_tv = 58;
+    yahoo = 59;
+    paytm = 60;
+    swiggy = 61;
+    calendar = 62;
+    wynk_music = 63;
+    gaana = 64;
+    flipkart = 65;
+    netflix = 66;
+    amazon_prime = 67;
+    google_pay = 68;
+    ola = 69;
+    zalo = 70;
+    book_my_show = 71;
+    make_my_trip = 72;
+    fastrack_reflex_word = 73;
+    yt_music = 74;
+    dunzo = 75;
+    google_drive = 76;
+    titan_smart_word = 77;
+  }
+  message  app_sw
+  {
+    uint32 sw = 1;    //开关(0,关 1,开)
+  }
+  repeated app_sw s_app_sw = 1;    //最多支持64个（大小详见对应OPTIONS文件）
+}
+
+//id = 35 ：导出设备debug信息（工具使用，非正式）
+//	write request：   不支持  			respond：  不支持 
+//	read  request:     (上位机--->固件 id：35)		respond：（固件--->上位机 id：35）
+message u8801_read_dev_debug
+{
+  enum ops
+  {
+    error_log = 0;    //设备的死机信息
+    mem_log = 1;    //设备的内存信息
+    hr_log_on = 2;    //设备的心率LOG打开
+    hr_log_off = 3;    //设备的心率LOG关闭
+    error_debug = 4;    //设备的卡死信息
+  }
+  ops e_ops = 1;      //操作
+  uint32 mem_addr = 2;    //内存地址
+  uint32 mem_data_len = 3;    //内存数据长度
+  string log = 4;      //设备返回值，当ops=error_log时string显示此项，当ops=mem_log时16进制显示此项
+}
+
+//id = 36 :血压校准值 （老人表）
+//	write request：   (上位机--->固件 id：36)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：36）
+message u8801_blood_pressure
+{
+  uint32 high_blood_val = 1;//高血压值校准值
+  uint32 low_blood_val = 2;//低血压值校准值
+}
+
+//id = 37 :自动监测 心率 血氧 血压 （老人表）
+//	write request：   (上位机--->固件 id：37)  		respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：37）
+message u8801_auto_monitor
+{
+  uint32 heart_check_sw = 1;//心率自动监测
+  uint32 blood_oxy_check_sw = 2;//血氧自动监测
+  uint32 blood_pressure_check_sw = 3;//血压自动监测
+  uint32 check_time = 4;//
+}
+
+//id = 38 : 习惯追踪
+//	write request：   (上位机--->固件 id：38)  		respond：（固件--->上位机 id：39） 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：38）
+message ud8801_habit_tracker
+{
+  enum ops
+  {
+    add = 0;      //操作：新增
+    edit = 1;      //操作：编辑
+    del = 2;      //操作：删除此条
+    del_all = 3;      //操作：删除全部
+    del_more = 4;    //操作：删除多条
+  }
+  ops e_ops = 1;
+  uint32 id = 2;      //id: 在write request的ops为编辑 删除此条操作中赋值，其他情况为0
+  enum icon_id
+  {
+    study_01 = 0;
+    sleep_02 = 1;
+    study_03 = 2;
+    chores_04 = 3;
+    havefun_05 = 4;
+    drink_06 = 5;
+    sun_07 = 6;
+    teeth_08 = 7;
+    calendar_09 = 8;
+    piano_10 = 9;
+    fruit_11 = 10;
+    medicine_12 = 11;
+    draw_13 = 12;
+    target_14 = 13;
+    dog_15 = 14;
+    exercise_16 = 15;
+    bed_17 = 16;
+    tidyup_18 = 17;
+    eat_food = 18;  //G03A
+    pack_your_bag = 19;  //G03A
+  }
+  enum flag
+  {
+    initial = 0;    //初始态
+    in_progress = 1;  //进行中
+    completed = 2;  //已完成
+    cancel = 3;    //已取消
+  }
+  message index
+  {
+    icon_id e_icon_id = 1;
+    uint32 id = 2;    //各提醒的id，（read respond有效，write request写0）
+    uint32 begin_hour = 3;  //起始时间(时)
+    uint32 begin_minute = 4;  //起始时间(分)
+    uint32 end_hour = 5;    //结束时间(时)
+    uint32 end_minute = 6;  //结束时间(分)
+    uint32 R = 7;    //调色版RGB565 (R)
+    uint32 G = 8;    //调色版RGB565 (G)
+    uint32 B = 9;    //调色版RGB565 (B)
+    uint32 duration = 10;    //贪睡时间（单位：分钟）写死30分钟
+    common_action e_action = 11;  //提醒方式
+    flag e_flag = 12;    //标志  （read respond有效，write request写0）
+    string content = 13;    //自定义内容：最多支持64字节的utf8，字符串（大小详见对应OPTIONS文件）
+    uint32 week_cycle_bit = 14;  //周期：位对应从bit0~bit6对应周日~周六,0仅一次提醒
+  }
+  repeated index s_index = 3;    //最多12个（大小详见对应OPTIONS文件）
+  message del_index
+  {
+    uint32 id = 1;    //id: 删除多条的id
+  }
+  repeated del_index s_del_index = 4;  //最多12个（大小详见对应OPTIONS文件）
+}
+
+//id = 39 ：习惯追踪回应
+//	write request：   (上位机--->固件 id：38)		respond：（固件--->上位机 id：39） 
+//	read  request:     不支持			respond：不支持
+message ud8801_habit_tracker_respond
+{
+  enum ops_status
+  {
+    success = 0;    //执行成功
+    fail = 1;      //执行失败
+    mem_full = 2;    //超过支持的最大数量
+    time_conflict = 3;    //时间重复
+  }
+  ops_status e_ops_status = 1;    //操作状态
+  uint32 id = 2;      //提醒id: 在write request的ops为新增 编辑回应中赋值，其他情况为0
+}
+
+//id = 40 ：当前运动显示值
+//	write request:     不支持			respond：不支持 
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：40）
+message ud8801_sport_show_data
+{
+  uint32 steps = 1;      //运动显示：步数
+  uint32 calorie = 2;      //运动显示：卡路里（单位:小卡)
+  uint32 distance = 3;      //运动显示：距离 （单位:厘米）
+  uint32 duration = 4;      //运动显示：运动时长(单位:秒)
+}
+
+//id = 41  : 获取蓝牙配对状态
+//	write request：   不支持 			respond： 不支持  
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：41）
+message ud8801_ble_sec_state
+{
+  uint32 sec_state = 1;      //0: 没有配对 1: 已经配对
+}
+
+//id = 42 ：手机通信录
+//	write request：   (上位机--->固件 id：42)		respond：（固件--->上位机 id：1） 
+//	read  request:     不支持			respond：不支持
+message ud8801_phone_contact
+{
+  enum flag
+  {
+    begin = 0;        //标志: 起始包
+    proceed = 1;      //标志: 非起始包
+  }
+  message  index
+  {
+    string name = 1;      //名字
+    string num = 2;      //号码
+  }
+  flag e_flag = 1;        //标志
+  repeated index s_index = 2;      //通信包
+}
+
+//id = 43：手机通信录（读取）
+//	write request：   不支持 			respond： 不支持  
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：43）
+message ud8801_phone_contact_read
+{
+  message  index
+  {
+    string num = 1;      //号码
+  }
+  repeated index s_index = 1;      //通信包
+}
+
+//id = 44 ：项目功能列表（支持后 id=3的对应 proj_settings可以设1）
+//	write request：   不支持 			respond： 不支持  
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：44）
+message ud8801_proj_settings
+{
+  uint32 hr_warning = 1;            //功能与协议：心率警告设置（id = 26）
+  uint32 hr_monitoring = 2;            //功能与协议：心率监测（id = 17）
+  uint32 rhr_monitoring = 3;            //功能：静息心率监测
+  uint32 blood_pressure_monitoring = 4;        //功能：血压监测
+  uint32 pressure_monitoring = 5;          //功能：压力监测
+  uint32 sleep_monitoring = 6;          //功能：睡眠监测
+  uint32 weather_settings = 7;          //功能与协议：天气设置（id = 20）
+  uint32 gestures_wake_up_settings = 8;        //功能与协议：抬手亮屏设置（id = 28）
+  uint32 vibration_mode_settings = 9;        //功能：支持震动模式(id = 30弃用设置)
+  uint32 wearing_mode_settings = 10;        //功能与协议：佩戴方式设置(id = 30弃用设置)（id = 4设置）
+  uint32 incoming_call_reminder = 11;        //功能与协议：来电提醒设置（id = 21）
+  uint32 missed_call_reminder = 12;        //功能与协议：未接来电提醒设置（id = 21）
+  uint32 sms_reminder = 13;            //功能与协议：短信提醒设置（id = 21）
+  uint32 mail_reminder = 14;            //功能与协议：邮件提醒设置（id = 21）
+  uint32 goal_achievement_reminder = 15;      //功能与协议：目标达成提醒设置（id = 15）
+  uint32 schedule_setting = 16;          //功能与协议：日程设置(吃饭喝水等)（id = 22）
+  uint32 alarm_settings = 17;          //功能与协议：闹钟设置（id = 22）
+  uint32 app_push_settings = 18;          //功能与协议：App推送(开关)（id = 34 ）
+  uint32 sedentary_monitoring = 19;        //功能与协议：久坐监测（id = 18）
+  uint32 disturb_setting = 20;          //功能与协议：勿扰设置（id = 13）
+  uint32 menu_settings = 21;            //功能与协议：一级菜单设置（id = 31）
+  uint32 habit_tracker_settings = 22;        //功能与协议：习惯设置（id = 38）
+  uint32 habit_tracker_color_settings = 23;      //功能与协议：习惯颜色设置（id = 38）
+  uint32 unit_settings = 24;            //功能与协议：单位设置（公制、英制）（id = 11）
+  uint32 base_calories_settings = 25;        //功能与协议：基础卡路里开关设置 (id = 27)
+  uint32 menstrual_setting = 26;          //功能与协议：经期设置	(id = 32)
+  uint32 phone_contact = 27;            //功能与协议：通讯录(id = 42、id = 43)
+  uint32 ringtone_support = 28;          //功能：支持铃声（有喇叭）
+  uint32 gps_setting = 29;            //功能：有没GPS
+  uint32 temperature_monitoring = 30;        //功能：体温测量
+  uint32 smart_sports_setting = 31;        //功能：智慧运动
+  uint32 monitor_reminder = 32;          //功能与协议：提醒事件监测（id = 45）
+  uint32 bt_one_key_connect = 33;          //功能：经典蓝牙一键连接功能
+  uint32 weather_air = 34;            //功能:天气支持空气质量（id = 20）
+  uint32 find_watch = 35;            //功能：查找手表
+  uint32 support_app_map_sport = 36;        //功能与协议：支持app地图运动（id = 46）
+  uint32 support_app_detection = 37;        //功能与协议：支持app启动检测（心率、血氧、压力、呼吸等功能）（id = 48）
+  uint32 support_only_get_big_data = 38;      //功能与协议：支持大数据单独按类型获取（id = 49）
+  uint32 sleep_blood_oxygen_monitor_setting = 39;    //功能与协议：支持睡眠血氧监测开关协议（id = 50）
+  uint32 stress_monitor_setting = 40;        //功能与协议：支持压力监测开关协议（id = 51）
+  uint32 send_real_time_data_setting = 41;      //功能与协议：支持实时数据开关协议（id = 52）
+  uint32 reminder_all_in_and_replace_type_setting = 42;  //功能与协议：支持提醒协议全部写入操作、支持提醒协议根据类型全部替换操作（id = 22）
+  uint32 vibrate_intensity_setting = 43;      //功能与协议：支持震动模式设置协议（id = 53）
+  uint32 app_launch_screen_sport = 44;        //功能与协议：支持App启动运动协议（投屏运动）（id = 54）
+  uint32 menstrual_reminder = 45;      //功能与协议：经期提醒（id = 55）
+  uint32 support_app_detection_hr = 46;          //功能与协议：支持app启动检测（心率）（id = 48）
+  uint32 support_app_detection_sqO2 = 47;          //功能与协议：支持app启动检测（血氧）（id = 48）
+  uint32 support_app_detection_stress = 48;        //功能与协议：支持app启动检测（压力）（id = 48）
+  uint32 wf_delete = 49;                  //功能与协议：删除自定义（在线）表盘协议(id=56)
+  uint32 hr_sport_warning = 50;              //功能与协议：运动心率报警协议(id=57)
+  uint32 contact_sos = 51;                //功能与协议：紧急联系人协议(id=58)
+  uint32 hr_data_separation = 52;              //功能与协议：支持心率数据分离(分:普通心率\运动心率)
+  uint32 support_mile_pace_data = 53;          //功能与协议：配速数据支持是否为英里配速选项(8003 id=3009)
+  uint32 schedule_setting_user = 54;             //日程提醒: 是否支持 用户自定义提醒 (id=22)
+  uint32 support_bt_ops = 55;                //功能与协议: 是否支持 经典蓝牙BT控制 (id=59)
+  uint32 support_user_msg = 56;                //功能与协议: 是否支持 用户自定义回复消息 (id=60)
+  uint32 support_ovulation_day = 57;              //功能与协议: 是否支持 经期排卵日 (id=32)
+  uint32 stress_monitor_interval = 58;              //功能与协议: 是否支持 压力监测 时间间隔 (id = 51)
+  uint32 app_sw_num128bytes = 59;            //功能与协议: 消息推送开关支持最多128个字节（否则64个） (id = 34)
+  uint32 support_user_log_bin = 60;            //功能与协议: 是否支持 固件log的bin (id = 61)
+  uint32 support_get_bt_mac = 61;          //功能与协议: 是否支持获取固件BT的Mac地址（只支持Android，IOS永远不能发这条协议) (id = 62)
+
+}
+
+
+//id = 45 ：提醒事件监测
+//	write request：   (上位机--->固件 id：45)  	respond：（固件--->上位机 id：1） 
+//	read  request:    (上位机--->固件 id：2)		respond：（固件--->上位机 id：45）
+message ud8801_monitor_reminder
+{
+
+  enum reminder_type
+  {
+    drink = 0;    //喝水
+    washHands = 1;    //洗手
+    takeMedicine = 2;    //吃药
+  }
+  reminder_type e_reminder_type = 1;    //提醒事件类型 (读取时为id：2的附加类型)
+  uint32 sw = 2;    //开关
+  uint32 interval = 3;    //间隔时长：单位分钟
+  uint32 week_cycle_bit = 4;    //周期：位对应从bit0~bit6对应周日~周六,0仅一次提醒
+  uint32 begin_hour = 5;    //开始时间 ：小时
+  uint32 begin_minute = 6;    //开始时间 ：分钟
+  uint32 end_hour = 7;    //结束时间 ：小时
+  uint32 end_minute = 8;    //结束时间 ：分钟
+  uint32 step_threshold = 9;    //步数阈值 ：低于此步数则提醒久坐（reminder_type = Sedentary）
+  uint32 cup = 10;    //杯：喝多少杯水，一杯水 = 200ml（reminder_type = Drink）
+}
+
+//id = 53 ：震动模式
+//	write request：   (上位机--->固件 id：53)   	respond：（固件--->上位机 id：1）
+//	read  request:    (上位机--->固件 id：2)		respond：（固件--->上位机 id：53）
+message ud8801_vibrate_intensity
+{
+  vibrate_intensity e_vibrate_intensity = 1;              // 震动模式
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

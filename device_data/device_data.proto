@@ -1,0 +1,41 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "common/shared.proto";
+import "body/bmi.proto";
+import "body/height.proto";
+import "body/weight.proto";
+import "body/body_fat.proto";
+import "physical_activity/steps.proto";
+import "physical_activity/physical_activity_session.proto";
+import "labs/blood_glucose.proto";
+import "sleep/sleep.proto";
+import "vitals/heart_rate.proto";
+import "vitals/blood_pressure.proto";
+import "profile/participant_profile.proto";
+import "stress/stress_summary.proto";
+import "device_info/device_info.proto";
+
+option java_package = "com.cuezen.tower.device";
+
+message DeviceDataRequest{
+  repeated DeviceInfo device_info = 1;
+  ParticipantInfo participant_info = 2;
+  SourceInfo source_info = 3;
+  ProfileInfo profile_info = 4;
+
+  repeated Bmi bmi = 9;
+  repeated BodyFat body_fat = 10;
+  repeated Height height = 11;
+  repeated Weight weight = 12;
+
+  repeated Steps steps = 13;
+  repeated Sleep sleep = 14;
+  repeated BloodPressure blood_pressure = 15;
+  repeated HeartRate heart_rate = 16;
+
+  repeated PhysicalActivitySession physical_activity_session = 17;
+  repeated ParticipantProfile participant_profile = 18;
+  repeated StressSummary stress_summary = 19;
+}

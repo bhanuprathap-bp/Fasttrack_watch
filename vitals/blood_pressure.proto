@@ -1,0 +1,25 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "common/shared.proto";
+
+option java_package = "com.cuezen.tower.vitals";
+
+/**
+Blood pressure readings for participants
+ */
+message BloodPressure{
+  // Unique message id
+  string id = 1;
+  // Timestamp when this cumulative event started & ended
+  CumulativeEventInfo event_info = 2;
+  // Participant meta information
+  ParticipantInfo participant_info = 3;
+  // Systolic blood pressure value
+  int32 systolic_value = 9;
+  // Diastolic blood pressure value
+  int32 diastolic_value = 10;
+  // Blood Pressure measurement unit
+  BloodPressureMeasurementUnit unit = 11;
+}

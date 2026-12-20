@@ -1,0 +1,111 @@
+syntax = "proto3";
+package nudgestream.schema.marker;
+
+option java_multiple_files = true;
+option java_package = "com.cuezen.schema.marker";
+
+import "google/protobuf/timestamp.proto";
+
+message MarkerMembership {
+
+  // The participant_id
+  string participant_id = 1;
+
+  // The unique id of the Marker
+  string marker_id = 2;
+
+  // The name of the Marker. Note this value across versions, but the marker_id will remain the same
+  string marker_name = 3;
+
+  // The version of the Marker
+  int32 marker_version = 4;
+
+  // Timestamp at which this membership is valid from.
+  google.protobuf.Timestamp valid_from = 5;
+
+  // Timestamp at which this membership is valid till.
+  google.protobuf.Timestamp valid_to = 6;
+
+  // Timestamp at which this membership will expire.
+  google.protobuf.Timestamp expire_at = 7;
+
+  // Timestamp at which this membership was computed and awarded.
+  google.protobuf.Timestamp awarded_at = 8;
+
+  // Timestamp till which the events were considered to compute the marker.
+  // e.g. if we say compute_till = 2019-01-01 00:00:00 then all the events till 2018-12-31 23:59:59 will be considered
+  // to compute the marker.
+  // This field is useful when we want to compute or recompute the marker till a specific datetime.
+  google.protobuf.Timestamp compute_till = 9;
+
+  // The values that resulted in this membership. A JSON string of key, value pairs.
+  // e.g. {"avg_steps": 100, "avg_sleep": 8}
+  // e.g. {"is_new_participant": "yes", "age_band": "under_30"}
+  string marker_membership_raw_val = 10;
+
+  // The unique id of the MarkerGroup
+  string marker_group_id = 11;
+
+  // The name of the MarkerGroup. Note this value across versions, but the marker_group_id will remain the same
+  string marker_group_name = 12;
+
+  // The version of the MarkerGroup
+  int32 marker_group_version = 13;
+}
+
+message FieldMembership {
+
+  // The participant_id
+  string participant_id = 1;
+
+  // The unique id of the Field
+  string field_id = 2;
+
+  // The name of the field. Note this value across versions, but the field_id will remain the same
+  string field_name = 3;
+
+  // The version of the Field
+  int32 field_version = 4;
+
+  // Timestamp at which this membership is valid from.
+  google.protobuf.Timestamp valid_from = 5;
+
+  // Timestamp at which this membership is valid till.
+  google.protobuf.Timestamp valid_to = 6;
+
+  // Timestamp at which this membership will expire.
+  google.protobuf.Timestamp expire_at = 7;
+
+  // Timestamp at which this membership was computed and awarded.
+  google.protobuf.Timestamp awarded_at = 8;
+
+  // Timestamp till which the events were considered to compute the field.
+  // e.g. if we say compute_till = 2019-01-01 00:00:00 then all the events till 2018-12-31 23:59:59 will be considered
+  // to compute the field.
+  // This field is useful when we want to compute or recompute the marker/field till a specific datetime.
+  google.protobuf.Timestamp compute_till = 9;
+
+  // The string value of the field. This is available only if the field is configured with datatype as string.
+  string val_str = 10;
+
+  // The int value of the field. This is available only if the field is configured with datatype as int.
+  int32 val_int = 11;
+
+  // The float value of the field. This is available only if the field is configured with datatype as float.
+  float val_float = 12;
+
+  // The values on which the field value was projected. A JSON string of key, value pairs.
+  // e.g. {"avg_steps": 100, "avg_sleep": 8}
+  // e.g. {"is_new_participant": "yes", "age_band": "under_30"}
+  string marker_membership_raw_val = 13;
+
+  // The unique id of the MarkerGroup
+  string marker_group_id = 14;
+
+  // The name of the MarkerGroup. Note this value across versions, but the marker_group_id will remain the same
+  string marker_group_name = 15;
+
+  // The version of the MarkerGroup
+  int32 marker_group_version = 16;
+}
+

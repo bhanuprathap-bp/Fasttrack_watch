@@ -1,0 +1,60 @@
+{
+  "dfuService": [
+    "0000FE59-0000-1000-8000-00805F9B34FB"
+  ],
+  "services": [
+    "00001801-0000-1000-8000-00805f9b34fb",
+    "00001800-0000-1000-8000-00805f9b34fb",
+    "0000180A-0000-1000-8000-00805f9b34fb",
+    "0000180F-0000-1000-8000-00805f9b34fb",
+    "0000180D-0000-1000-8000-00805f9b34fb"
+  ],
+  "otaConfig": {
+    "processor": "GOODIX",
+    "isSdkBasedOTA": true,
+    "scan": {
+      "beforeOTA": {
+        "scanInterval": 5,
+        "delayForScan": 5,
+        "maxAttemptForScan": 4
+      },
+      "afterOTA": {
+        "scanInterval": 5,
+        "delayForScan": 3,
+        "maxAttemptForScan": 6
+      }
+    },
+    "connection": {
+      "beforeOTA": {
+        "connectionTimeOut": 5,
+        "maxAttemptForConnection": 2
+      },
+      "afterOTA": {
+        "connectionTimeOut": 5,
+        "maxAttemptForConnection": 4
+      },
+      "connectWithOutScan": false,
+      "recheckIntervalWhenBandIsPaired": 10,
+      "recheckIntervalWhenBandIsUnPaired": 15
+    },
+    "dfu": {
+      "fileExtension": ".bin",
+      "isCmdReqForDFUMode": false,
+      "maxAttemptsForOTACmd": 3,
+      "willMacAddressChange": false,
+      "willMacAddressChangeWhenOTAFails": false,
+      "isUnpairRequired": false,
+      "isRestoreBondRequired": false,
+      "isRefreshServicesRequired": false,
+      "delayForDFURetry": 30,
+      "dfuRetryMaxAttempts": 2,
+      "dfuRetryMaxAttemptsInLibLevel": 0,
+      "otaDeviceName": "Bee Tgt",
+      "isSecureDFU": true,
+      "isNordicChip": false,
+      "bandReqTimeToSettleAfterFlash": 15
+    },
+    "minBatteryPercentage": 30,
+    "commandTimeOut": 5
+  }
+}

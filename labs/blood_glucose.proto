@@ -1,0 +1,23 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "common/shared.proto";
+
+option java_package = "com.cuezen.tower.labs";
+
+/**
+Blood glucose concentration for the participant
+ */
+message BloodGlucose{
+  // Unique message id
+  string id = 1;
+  // Timestamp when this discrete event was recorded
+  DiscreteEventInfo event_info = 2;
+  // Participant meta information
+  ParticipantInfo participant_info = 3;
+  // Blood glucose concentration value
+  double value = 9;
+  // Blood glucose measurement unit
+  BloodGlucoseMeasurementUnit unit = 10;
+}

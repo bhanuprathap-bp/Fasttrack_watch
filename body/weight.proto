@@ -1,0 +1,21 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "common/shared.proto";
+
+option java_package = "com.cuezen.tower.body";
+
+/**
+Participant Weight information on a specified timestamp
+*/
+message Weight{
+  // Unique message id
+  string id = 1;
+  // Timestamp when this discrete event was recorded
+  DiscreteEventInfo event_info = 2;
+  // Participant meta information
+  ParticipantInfo participant_info = 3;
+  // Weight value in kilograms
+  double value = 9;
+}

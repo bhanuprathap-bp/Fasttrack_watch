@@ -1,0 +1,244 @@
+{
+  "dashboard": {
+    "active_wellbeing": {
+      "products": [
+        "REFLEX_3",
+        "REFLEX_2C",
+        "SLAY",
+        "REFLEX_CURV",
+        "REFLEX_PLAY",
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_VIBE",
+        "REFLEX_HELLO",
+        "FT_38082"
+      ]
+    },
+    "spindle_move_right": {
+      "products": [
+        "REFLEX_3",
+        "REFLEX_2C",
+        "SLAY",
+        "REFLEX_CURV",
+        "REFLEX_PLAY",
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_VIBE",
+        "REFLEX_HELLO",
+        "FT_38082"
+      ]
+    },
+    "spindle_move_left": {
+      "products": [
+        "REFLEX_3",
+        "REFLEX_2C",
+        "SLAY",
+        "REFLEX_CURV",
+        "REFLEX_PLAY",
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_VIBE",
+        "REFLEX_HELLO",
+        "FT_38082"
+      ]
+    },
+    "community": {
+      "products": [
+        "REFLEX_3",
+        "REFLEX_2C",
+        "SLAY",
+        "REFLEX_CURV",
+        "REFLEX_PLAY",
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_VIBE",
+        "REFLEX_HELLO",
+        "FT_38082"
+      ]
+    },
+    "rewards": {
+      "products": []
+    },
+    "active_tasks": {
+      "products": [
+        "REFLEX_3",
+        "REFLEX_2C",
+        "SLAY",
+        "REFLEX_CURV",
+        "REFLEX_PLAY",
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_VIBE",
+        "REFLEX_HELLO",
+        "FT_38082"
+      ]
+    },
+    "articles": {
+      "products": [
+        "REFLEX_3",
+        "REFLEX_2C",
+        "SLAY",
+        "REFLEX_CURV",
+        "REFLEX_PLAY",
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_VIBE",
+        "REFLEX_HELLO",
+        "REFLEX_VOX2",
+        "FT_38082"
+      ]
+    },
+    "music": {
+      "products": [
+        "REFLEX_3",
+        "REFLEX_2C",
+        "SLAY",
+        "REFLEX_CURV",
+        "REFLEX_PLAY",
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_VIBE",
+        "REFLEX_HELLO",
+        "FT_38082"
+      ]
+    },
+    "order": [
+      "active_wellbeing",
+      "spindle_move_right",
+      "spindle_move_left",
+      "community",
+      "rewards",
+      "active_tasks",
+      "articles",
+      "music"
+    ]
+  },
+  "health": {
+    "health": {
+      "products": [
+        "REFLEX_3",
+        "REFLEX_2C",
+        "SLAY",
+        "REFLEX_CURV",
+        "REFLEX_PLAY",
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_VIBE",
+        "REFLEX_HELLO",
+        "FT_38082"
+      ]
+    },
+    "order": [
+      "health"
+    ]
+  },
+  "sleep_score_info": {
+    "sleep_score_info": {
+      "products": [
+        "REFLEX_3",
+        "REFLEX_2C",
+        "SLAY",
+        "REFLEX_CURV",
+        "REFLEX_PLAY",
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_VIBE",
+        "REFLEX_HELLO",
+        "FT_38082"
+      ]
+    },
+    "order": [
+      "sleep_score_info"
+    ]
+  },
+  "leaderboard": {
+    "leaderboard": {
+      "products": [
+        "REFLEX_3",
+        "REFLEX_2C",
+        "SLAY",
+        "REFLEX_CURV",
+        "REFLEX_PLAY",
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_VIBE",
+        "REFLEX_HELLO",
+        "FT_38082"
+      ]
+    },
+    "order": [
+      "leaderboard"
+    ]
+  },
+  "temperature_info": {
+    "temperature_info": {
+      "products": [
+        "REFLEX_CURV"
+      ]
+    },
+    "order": [
+      "temperature_info"
+    ]
+  },
+  "blood_oxygen_info": {
+    "blood_oxygen_info": {
+      "products": [
+        "SLAY",
+        "REFLEX_CURV",
+        "REFLEX_PLAY",
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_VIBE",
+        "REFLEX_HELLO",
+        "FT_38082"
+      ]
+    },
+    "order": [
+      "blood_oxygen_info"
+    ]
+  },
+  "blood_pressure_info": {
+    "blood_pressure_info": {
+      "products": [
+        "REFLEX_PLAY",
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_VIBE",
+        "REFLEX_HELLO"
+      ]
+    },
+    "order": [
+      "blood_pressure_info"
+    ]
+  },
+  "favourite_contacts_rearrange_info": {
+    "favourite_contacts_rearrange_info": {
+      "products": [
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_HELLO"
+      ]
+    },
+    "order": [
+      "favourite_contacts_rearrange_info"
+    ]
+  },
+  "favourite_contacts_delete_info": {
+    "favourite_contacts_delete_info": {
+      "products": [
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_HELLO"
+      ]
+    },
+    "order": [
+      "favourite_contacts_delete_info"
+    ]
+  },
+  "qr_scanner_info": {
+    "qr_scanner_info": {
+      "products": [
+        "REFLEX_3",
+        "REFLEX_2C",
+        "SLAY",
+        "REFLEX_CURV",
+        "REFLEX_PLAY",
+        "REFLEX_PLAY_PLUS",
+        "REFLEX_VIBE",
+        "REFLEX_HELLO",
+        "FT_38082",
+        "FT_38111",
+        "FT_A9500"
+      ]
+    },
+    "order": [
+      "qr_scanner_info"
+    ]
+  }
+}

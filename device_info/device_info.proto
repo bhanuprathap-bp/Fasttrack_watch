@@ -1,0 +1,50 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "common/shared.proto";
+import "google/protobuf/timestamp.proto";
+
+option java_package = "com.cuezen.tower.device";
+
+/**
+Participants can use different devices to track fitness information.
+The devices could be bluetooth enabled fitness trackers like fitbit, garmin/
+digital scales/glucose monitor etc.
+
+The data from these devices are typically collected and synced with an app like
+Apple Health, Google Fit etc.
+
+The data collected by these apps is then pushed to the API for ingestion
+ */
+message DeviceInfo{
+  // Unique message id
+  string id = 1;
+  // Participant meta information
+  ParticipantInfo participant_info = 2;
+  // Timestamp when this discrete event was recorded
+  DiscreteEventInfo event_info = 3;
+  // The type of the device, e.g. 'Watch', 'Ring', 'Smartphone'
+  DeviceType device_type = 9;
+  // Identifier of the device which is sending data for ingestion.
+  // The fitness data is collected by different apps like Apple Health/Google Fit etc.
+  // These apps are generally installed on the participants mobile device.
+  // Any device sending data for ingestion will need to send the unique device_id.
+  // In a potential scenario where participant chooses to to sync data from multiple devices and there is an overlap in
+  // the information sent, device_id can be used to resolve conflicts
+  string device_id = 10;
+  // The manufacturer of the device, e.g. Apple, Fitbit, Xiaomi
+  string manufacturer = 11;
+  // The model number of the device, e.g. Watch6,4, Charge HR
+  string model = 12;
+  // The operating system of the device, e.g. 'iOS', 'Android'
+  string os_name = 13;
+  // The operating system version of the device, e.g. '14.0.1', '10.0.0'
+  string os_version = 14;
+  // The last time the device was synced with the app
+  google.protobuf.Timestamp last_synced_at = 15;
+  // Custom tags for the device
+  map<string, string> custom_tags = 16;
+  // Status of the device
+  bool is_active = 17;
+}

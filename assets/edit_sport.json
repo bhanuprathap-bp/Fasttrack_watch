@@ -1,0 +1,662 @@
+{
+  "sportList": [
+    {
+      "sportID": "STEP_TRAINING",
+      "sportName": "Step Training",
+      "sportIcon": "ic_step_training",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "HORSE_RIDING",
+      "sportName": "Horse Riding",
+      "sportIcon": "ic_horse_riding",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "HOCKEY",
+      "sportName": "Hockey",
+      "sportIcon": "ic_hockey",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "INDOOR_CYCLING",
+      "sportName": "Indoor Cycling",
+      "sportIcon": "ic_indoor_cycling",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "TAI_CHI",
+      "sportName": "Tai Chi",
+      "sportIcon": "ic_tai_chi",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "BOXING",
+      "sportName": "Boxing",
+      "sportIcon": "ic_boxing",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "MOUNTAIN_CLIMBING",
+      "sportName": "Mountaineering",
+      "sportIcon": "ic_climbing",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "TRAIL_RUNNING",
+      "sportName": "Trail Running",
+      "sportIcon": "ic_trail_running",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "GYMNASTICS",
+      "sportName": "Gymnastics",
+      "sportIcon": "ic_gymnastics",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "ICE_HOCKEY",
+      "sportName": "Ice Hockey",
+      "sportIcon": "ic_ice_hockey",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "KICKBOXING",
+      "sportName": "Kick Boxing",
+      "sportIcon": "ic_kickboxing",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "ENDURANCE",
+      "sportName": "VO2 Max Test",
+      "sportIcon": "ic_vo2_max_test",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "TENNIS",
+      "sportName": "Tennis",
+      "sportIcon": "ic_tennis",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "DANCE",
+      "sportName": "Dance",
+      "sportIcon": "ic_dance",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "ATHLETICS",
+      "sportName": "Athletics",
+      "sportIcon": "ic_athletics",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "WAIST_TRAINING",
+      "sportName": "Waist Training",
+      "sportIcon": "ic_waist_traning",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "KARATE",
+      "sportName": "Karate",
+      "sportIcon": "ic_karate",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "COOL_DOWN",
+      "sportName": "Cool Down",
+      "sportIcon": "ic_cooldown",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "PILATES",
+      "sportName": "Pilates",
+      "sportIcon": "ic_pilates",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "CROSS_FIT",
+      "sportName": "Crossfit",
+      "sportIcon": "ic_crossfit",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "SHUTTLECOCK",
+      "sportName": "Shuttlecock",
+      "sportIcon": "ic_shuttlecock",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "FUNCTIONAL_TRAINING",
+      "sportName": "Functional Training",
+      "sportIcon": "ic_functional_training",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "PHYSICAL_TRAINING",
+      "sportName": "Physical Training",
+      "sportIcon": "ic_physical_training",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "ARCHERY",
+      "sportName": "Archery",
+      "sportIcon": "ic_archery",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "FLEXIBILITY",
+      "sportName": "Flexibility",
+      "sportIcon": "ic_flexibility",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "MIXED_CARDIO",
+      "sportName": "Mixed Cardio",
+      "sportIcon": "ic_mixed_cardio",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "LATIN_DANCE",
+      "sportName": "Latin Dance",
+      "sportIcon": "ic_latin_dance",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "STREET_DANCE",
+      "sportName": "Street Dance",
+      "sportIcon": "ic_street_dance",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "MARTIAL_ARTS",
+      "sportName": "Martial Arts",
+      "sportIcon": "ic_martial_arts",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "STAIR_CLIMBING",
+      "sportName": "Stairs",
+      "sportIcon": "ic_stairs",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "HANDBALL",
+      "sportName": "Handball",
+      "sportIcon": "ic_handball",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "BASEBALL",
+      "sportName": "Baseball",
+      "sportIcon": "ic_baseball",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "BOWLING",
+      "sportName": "Bowling",
+      "sportIcon": "ic_bowling",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "RACQUETBALL",
+      "sportName": "Racquet Ball",
+      "sportIcon": "ic_racquetball",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "CURLING",
+      "sportName": "Curling",
+      "sportIcon": "ic_curling",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "HUNTING",
+      "sportName": "Hunting",
+      "sportIcon": "ic_hunting",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "SNOWBOARDING",
+      "sportName": "Snowboarding",
+      "sportIcon": "ic_snowboarding",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "FISHING",
+      "sportName": "Fishing",
+      "sportIcon": "ic_fishing",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "DISC_SPORTS",
+      "sportName": "Disc Sports",
+      "sportIcon": "ic_disc_sports",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "RUGBY",
+      "sportName": "Rugby",
+      "sportIcon": "ic_rugby",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "GOLF",
+      "sportName": "Golf",
+      "sportIcon": "ic_golf",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "FOLK_DANCE",
+      "sportName": "Folk Dance",
+      "sportIcon": "ic_folk_dance",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "SNOW_SPORTS",
+      "sportName": "Snow Sports",
+      "sportIcon": "ic_snow_sports",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "VOLLEYBALL",
+      "sportName": "Volley Ball",
+      "sportIcon": "ic_volleyball",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "MEDITATION",
+      "sportName": "Mind & Relax",
+      "sportIcon": "ic_mind__relax",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "CORE_TRAINING",
+      "sportName": "Core Training",
+      "sportIcon": "ic_core_training",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "WORKOUT",
+      "sportName": "Core Workout",
+      "sportIcon": "ic_workout",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "INDOOR_WALK",
+      "sportName": "Indoor Walk",
+      "sportIcon": "ic_indoor_walking",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "ICE_SKATING",
+      "sportName": "Ice Skating",
+      "sportIcon": "ic_ice_skating",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "FITNESS_GAMING",
+      "sportName": "Fitness Gaming",
+      "sportIcon": "ic_fitness_gaming",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "AEROBICS",
+      "sportName": "Aerobics",
+      "sportIcon": "ic_aerobics",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "KENDO",
+      "sportName": "Kendo",
+      "sportIcon": "ic_kendo",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "ROLLING",
+      "sportName": "Rolling",
+      "sportIcon": "ic_rolling",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "WRESTLING",
+      "sportName": "Wrestling",
+      "sportIcon": "ic_wrestling",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "SOFTBALL",
+      "sportName": "Softball",
+      "sportIcon": "ic_softball",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "SINGLE_BAR",
+      "sportName": "Single Bar",
+      "sportIcon": "ic_single_bar",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "PARALLEL_BARS",
+      "sportName": "Parallel Bars",
+      "sportIcon": "ic_parallel_bars",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "ROLLER_SKATING",
+      "sportName": "Roller Skating",
+      "sportIcon": "ic_roller_skating",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "HULA_HOOP",
+      "sportName": "Hula Hoop",
+      "sportIcon": "ic_hula_hoop",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "DARTS",
+      "sportName": "Darts",
+      "sportIcon": "ic_darts",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "SIT_UPS",
+      "sportName": "Sit-ups",
+      "sportIcon": "ic_sit_ups",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "SHOOTING",
+      "sportName": "Shooting",
+      "sportIcon": "ic_shooting",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "JUDO",
+      "sportName": "Judo",
+      "sportIcon": "ic_judo",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "TRAMPOLINE",
+      "sportName": "Trampoline",
+      "sportIcon": "ic_trampoline",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "SKATE_BOARDING",
+      "sportName": "Skate Boarding",
+      "sportIcon": "ic_skate_boarding",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "SKIING",
+      "sportName": "Skiing",
+      "sportIcon": "ic_skiing",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "HOVERBOARD",
+      "sportName": "Hover Board",
+      "sportIcon": "ic_hoverboard",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "BLADING",
+      "sportName": "Blading",
+      "sportIcon": "ic_blading",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "PARKOUR",
+      "sportName": "Parkour",
+      "sportIcon": "ic_parkour",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "DIVING",
+      "sportName": "Diving",
+      "sportIcon": "ic_diving",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "SURFING",
+      "sportName": "Surfing",
+      "sportIcon": "ic_surfing",
+      "serverMappingId": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "SNORKELING",
+      "sportName": "Snorkeling",
+      "sportIcon": "ic_snorkeling",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "PULL_UP",
+      "sportName": "Pull-ups",
+      "sportIcon": "ic_pull_up",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "PUSH_UP",
+      "sportName": "Push ups",
+      "sportIcon": "ic_push_up",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "PLANK",
+      "sportName": "Plank",
+      "sportIcon": "ic_planking",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "ROCK_CLIMBING",
+      "sportName": "Rock Climbing",
+      "sportIcon": "ic_rock_climbing",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "HIGH_JUMP",
+      "sportName": "High Jump",
+      "sportIcon": "ic_highjump",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "BUNGEE_JUMP",
+      "sportName": "Bungee Jumping",
+      "sportIcon": "ic_bungee_jump",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "LONG_JUMP",
+      "sportName": "Long Jump",
+      "sportIcon": "ic_longjump",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "MARATHON",
+      "sportName": "Marathon",
+      "sportIcon": "ic_marathon",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "KITE_FLYING",
+      "sportName": "Kite Flying",
+      "sportIcon": "ic_kite_flying",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "BILLIARDS",
+      "sportName": "Billiards",
+      "sportIcon": "ic_billiards",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "CARDIO_CRUISER",
+      "sportName": "Cardio Cruiser",
+      "sportIcon": "ic_cardio_cruiser",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "TUG_OF_WAR",
+      "sportName": "Tug of War",
+      "sportIcon": "ic_tug_of_war",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "FREE_SPARRING",
+      "sportName": "Free Sparring",
+      "sportIcon": "ic_free_sparring",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "RAFTING",
+      "sportName": "Rafting",
+      "sportIcon": "ic_rafting",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "SPINNING",
+      "sportName": "Spinning",
+      "sportIcon": "ic_spinning",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "BMX",
+      "sportName": "BMX",
+      "sportIcon": "ic_bmx",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "ATV",
+      "sportName": "ATV",
+      "sportIcon": "ic_atv",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "DUMBBELL",
+      "sportName": "Dumbbell",
+      "sportIcon": "ic_dumbbell",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "BEACH_FOOTBALL",
+      "sportName": "Beach Football",
+      "sportIcon": "ic_beach_football",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "KAYAKING",
+      "sportName": "Kayaking",
+      "sportIcon": "ic_kayaking",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "SAVATE",
+      "sportName": "Savate",
+      "sportIcon": "ic_savate",
+      "binFileUrl": "",
+      "isReplaceable": true
+    },
+    {
+      "sportID": "ROWING",
+      "sportName": "Boat Rowing",
+      "sportIcon" : "ic_rowing",
+      "binFileUrl": "",
+      "isReplaceable" : true
+    }
+  ]
+}

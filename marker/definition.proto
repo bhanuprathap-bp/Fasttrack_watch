@@ -1,0 +1,29 @@
+syntax = "proto3";
+package nudgestream.schema.marker;
+
+option java_multiple_files = true;
+option java_package = "com.cuezen.schema.marker";
+
+import "marker/common.proto";
+
+/*
+MarkerGroup specification. MarkerGroup is a collection of markers and single field.
+The MarkerGroup is just an aggregate root for ease of deployment.
+The data aggregates are categorized into markers and fields defined within the MarkerGroup.
+e.g. MarkerGroup - BMI, Markers - Low, Normal, Obese, Field - BMI Value
+e.g. MarkerGroup - Last 7 days Steps Average, Markers - High, Medium, Low, Field - Steps Average
+*/
+message SimpleMarker {
+  // MarkerMeta is a common marker metadata.
+  MarkerMeta meta = 1;
+  // Catalog of data source, each referring to a single table on the tower
+  repeated DataCatalog data_catalog = 2;
+  // Sequence of queries resulting in a virtual view to downstream queries.
+  // The queries are executed against the data source in the catalog
+  // or the views created as part of query execution steps
+  repeated Pipe pipes = 3;
+  // List of markers under this MarkerGroup.
+  repeated Marker markers = 4;
+  // Field containing raw value.
+  Field field = 5;
+}

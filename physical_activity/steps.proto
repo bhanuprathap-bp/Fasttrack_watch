@@ -1,0 +1,22 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "common/shared.proto";
+
+option java_package = "com.cuezen.tower.physicalactivity";
+
+/**
+Number of steps taken during the observation period
+for a specific participant
+ */
+message Steps{
+  // Unique message id
+  string id = 1;
+  // Timestamp when this cumulative event started & ended
+  CumulativeEventInfo event_info = 2;
+  // Participant meta information
+  ParticipantInfo participant_info = 3;
+  // Number of steps taken during the observation period
+  int32 value = 9;
+}

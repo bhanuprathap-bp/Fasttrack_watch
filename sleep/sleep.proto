@@ -1,0 +1,56 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "google/protobuf/timestamp.proto";
+import "common/shared.proto";
+
+option java_package = "com.cuezen.tower.sleep";
+
+/**
+Sleep taken during the observation period for a specific participant.
+Time in bed includes the time taken to fall asleep, the actual time in various stages of sleep, and the time spent in bed after waking.
+
+The following relationships should hold:
+inbed_start ≤ sleep_start < sleep_end ≤ inbed_end
+time_to_fall_asleep = sleep_start - inbed_start
+time_after_wakeup = inbed_end - sleep_end
+
+The period from sleep_start to sleep_end can include times awake and in various stages of sleep (which are recorded in sleep.sleep_stages).
+
+Data sources may provide different data elements. For example, some data sources do not report time to fall asleep and time to wake up; the inbed_start and inbed_end should be set to NULL to indicate that they are unknown.
+
+Data producers should record values as they are reported by the data sources only, and not compute them. For example, if a data source reports inbed_start and sleep_start but not time_to_fall_asleep, the time_to_fall_asleep value should be set to NULL. This reflects a true picture of what data is available, and allows data consumers to decide whether to use the available values or to compute them (in case of data source issues).
+ */
+message Sleep{
+  // Unique message id
+  string id = 1;
+  // Timestamp when this cumulative event started & ended
+  CumulativeEventInfo event_info = 2;
+  // Participant meta information
+  ParticipantInfo participant_info = 3;
+
+  // In bed start time
+  google.protobuf.Timestamp in_bed_start = 8;
+  // In bed end time
+  google.protobuf.Timestamp in_bed_end = 9;
+
+  // Number of minutes in bed after waking up
+  int32 time_after_wakeup = 10;
+  // Number of minutes to fall asleep
+  int32 time_to_fall_asleep = 11;
+  // Total minutes spent in bed
+  int32 total_in_bed_time = 12;
+  // Total minutes spent sleeping
+  int32 total_sleep_time = 13;
+  // Total minutes awake in bed
+  int32 total_awake_time = 14;
+  // Total minutes in deep sleep
+  int32 total_deep_time = 15;
+  // Total minutes in light sleep
+  int32 total_light_time = 16;
+  // Total minutes in rem sleep
+  int32 total_rem_time = 17;
+  // Sleep score (0-100). Higher is better sleep quality.
+  int32 sleep_score = 18;
+}

@@ -1,0 +1,64 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "google/protobuf/timestamp.proto";
+import "common/shared.proto";
+
+option java_package = "com.cuezen.tower.nudge";
+
+/*
+ * NudgeTracking represents a discrete tracking event that was recorded for a nudge.
+ * This includes information about the event, the participant, and the nudge itself.
+ */
+message NudgeTracking{
+  // Unique message id
+  string id = 1;
+  // Participant meta information
+  ParticipantInfo participant_info = 2;
+  // Timestamp when this discrete event was recorded
+  DiscreteEventInfo event_info = 3;
+  // The unique id of the nudge that was sent
+  string nudge_id = 4;
+  // The type of event that was recorded
+  NudgeTrackingType event_type = 5;
+}
+
+/*
+ * NudgeFeedback represents a discrete feedback event that was recorded for a nudge.
+ * This includes information about the event, the participant, and the nudge itself.
+ */
+message NudgeFeedback{
+  // Unique message id
+  string id = 1;
+  // Participant meta information
+  ParticipantInfo participant_info = 2;
+  // Timestamp when this discrete event was recorded
+  DiscreteEventInfo event_info = 3;
+  // The unique id of the nudge that was sent
+  string nudge_id = 4;
+  // The type of feedback that was recorded. This can be [THUMBS, YES_NO, etc.]
+  NudgeFeedbackType feedback_type = 5;
+  // The feedback value that was recorded. This can be YES, NO, THUMBS_UP, THUMBS_DOWN, etc.
+  string feedback_value = 6;
+}
+
+/*
+ * NudgeTrackingEvents represents a collection of nudge tracking events that were recorded.
+ */
+message NudgeTrackingEvents{
+  // Unique message id
+  string id = 1;
+  // List of nudge tracking events
+  repeated NudgeTracking tracking = 2;
+}
+
+/*
+ * NudgeFeedbackEvents represents a collection of nudge feedback events that were recorded.
+ */
+message NudgeFeedbackEvents{
+  // Unique message id
+  string id = 1;
+  // List of nudge feedback events
+  repeated NudgeFeedback feedback = 2;
+}

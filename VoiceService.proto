@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option java_package = "com.tita.oke.data.pt3";
+option java_multiple_files = true;
+//option java_outer_classname = "VoiceResp";
+
+// 定义服务类型枚举，目前支持 STT 和 TTS
+enum ServiceType {
+  UNSPECIFIED = 0; // 默认未指定
+  STT = 1;
+  TTS = 2;
+}
+
+// 响应消息，将合成后的音频数据、content_id 及服务类型返回
+message VoiceResp {
+  // 请求中的 content_id，用于标识本次返回数据属于哪个请求
+  string contentId = 1;
+  // 返回的音频数据（原始二进制数据）
+  bytes audioData = 2;
+  // 服务类型：STT 或 TTS
+  ServiceType serviceType = 3;
+  // 标记当前句子的音频流是否已全部发送完毕，true 表示发送完毕
+  bool sentenceFinished = 4;
+  // 标记当前一整段话的音频流是否发送完毕，true 表示发送完毕
+  bool allFinished = 5;
+  //文本序列 从小到大排序 从1开始
+  int32 contentSort = 6;
+  //音频流序列 从小到大排序 从1开始
+  int32 audioSort = 7;
+}

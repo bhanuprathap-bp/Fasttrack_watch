@@ -1,0 +1,1363 @@
+[
+  {
+    "id": 1,
+    "planTitle": "Basic Run",
+    "description": "Ideal for beginners, they can gradually adjust to a slower running pace.",
+    "distance": 3,
+    "noOfWeeks": 3,
+    "noOfDaysInWeek": 3,
+    "difficultyLevel": 1,
+    "daysPlan": [
+      {
+        "dayNum": 1,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 1,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 2,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 3,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 4,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 5,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 3,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 6,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 7,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 18,
+        "distance": 3000,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 8,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 25,
+        "distance": 2500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 1,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 9,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 10,
+        "isRestDay": false,
+        "runType": "Fast Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 11,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 12,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 16,
+        "distance": 1520,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 3,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 13,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 14,
+        "isRestDay": false,
+        "runType": "Slow Running",
+        "duration": 18,
+        "distance": 1620,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 15,
+        "isRestDay": false,
+        "runType": "Fast Running",
+        "duration": 11,
+        "distance": 1100,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 1,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 16,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 17,
+        "isRestDay": false,
+        "runType": "Fast Running",
+        "duration": 14,
+        "distance": 1200,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 18,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 19,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 11,
+        "distance": 900,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 3,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "planTitle": "Basic 5 Run",
+    "description": "Ideal for intermediate, they can gradually adjust to a medium running pace.",
+    "distance": 5,
+    "noOfWeeks": 5,
+    "noOfDaysInWeek": 3,
+    "difficultyLevel": 2,
+    "daysPlan": [
+      {
+        "dayNum": 1,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 1,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 2,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 3,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 4,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 5,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 3,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 6,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 7,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 18,
+        "distance": 3000,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 8,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 25,
+        "distance": 2500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 1,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 9,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 10,
+        "isRestDay": false,
+        "runType": "Fast Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 11,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 12,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 16,
+        "distance": 1520,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 3,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 13,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 14,
+        "isRestDay": false,
+        "runType": "Slow Running",
+        "duration": 18,
+        "distance": 1620,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 15,
+        "isRestDay": false,
+        "runType": "Fast Running",
+        "duration": 11,
+        "distance": 1100,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 1,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 16,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 17,
+        "isRestDay": false,
+        "runType": "Fast Running",
+        "duration": 14,
+        "distance": 1200,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 18,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 19,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 11,
+        "distance": 900,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 3,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 20,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 21,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 22,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 1,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 23,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 24,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 25,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 26,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 3,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 27,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 28,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 18,
+        "distance": 3000,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 29,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 1,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 30,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 31,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 32,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 33,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 3,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "planTitle": "Basic 10k Run",
+    "description": "Ideal for 5k Runners, they can gradually adjust to a 10k running pace.",
+    "distance": 10,
+    "noOfWeeks": 3,
+    "noOfDaysInWeek": 3,
+    "difficultyLevel": 3,
+    "daysPlan": [
+      {
+        "dayNum": 1,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 1,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 2,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 3,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 4,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 5,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 3,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 6,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 7,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 18,
+        "distance": 3000,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 8,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 25,
+        "distance": 2500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 1,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 9,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 10,
+        "isRestDay": false,
+        "runType": "Fast Running",
+        "duration": 15,
+        "distance": 1500,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 11,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 12,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 16,
+        "distance": 1520,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 3,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 13,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 14,
+        "isRestDay": false,
+        "runType": "Slow Running",
+        "duration": 18,
+        "distance": 1620,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 15,
+        "isRestDay": false,
+        "runType": "Fast Running",
+        "duration": 11,
+        "distance": 1100,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 1,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 16,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 17,
+        "isRestDay": false,
+        "runType": "Fast Running",
+        "duration": 14,
+        "distance": 1200,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 2,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      },
+      {
+        "dayNum": 18,
+        "isRestDay": true,
+        "runType": "Rest Day",
+        "duration": null,
+        "distance": null,
+        "movements": []
+      },
+      {
+        "dayNum": 19,
+        "isRestDay": false,
+        "runType": "Relaxed Running",
+        "duration": 11,
+        "distance": 900,
+        "movements": [
+          {
+            "type": "Brisk Walking",
+            "duration": 3,
+            "minHr": 45,
+            "maxHr": 60
+          },
+          {
+            "type": "Jogging",
+            "duration": 3,
+            "minHr": 55,
+            "maxHr": 70
+          },
+          {
+            "type": "Brisk Walking",
+            "duration": 1,
+            "minHr": 45,
+            "maxHr": 60
+          }
+        ]
+      }
+    ]
+  }
+]

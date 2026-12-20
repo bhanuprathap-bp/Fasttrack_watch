@@ -1,0 +1,60 @@
+{
+  "dfuService": [
+    "0000FE59-0000-1000-8000-00805F9B34FB"
+  ],
+  "services": [
+    "00001801-0000-1000-8000-00805f9b34fb",
+    "00001800-0000-1000-8000-00805f9b34fb",
+    "0000180A-0000-1000-8000-00805f9b34fb",
+    "0000180F-0000-1000-8000-00805f9b34fb",
+    "0000180D-0000-1000-8000-00805f9b34fb"
+  ],
+  "otaConfig": {
+    "processor": "ACTION",
+    "isSdkBasedOTA": true,
+    "scan": {
+      "beforeOTA": {
+        "scanInterval": 5,
+        "delayForScan": 3,
+        "maxAttemptForScan": 4
+      },
+      "afterOTA": {
+        "scanInterval": 5,
+        "delayForScan": 5,
+        "maxAttemptForScan": 6
+      }
+    },
+    "connection": {
+      "beforeOTA": {
+        "connectionTimeOut": 130,
+        "maxAttemptForConnection": 5
+      },
+      "afterOTA": {
+        "connectionTimeOut": 130,
+        "maxAttemptForConnection": 5
+      },
+      "connectWithOutScan": false,
+      "recheckIntervalWhenBandIsPaired": 15,
+      "recheckIntervalWhenBandIsUnPaired": 20
+    },
+    "dfu": {
+      "fileExtension": ".ota",
+      "isCmdReqForDFUMode": false,
+      "maxAttemptsForOTACmd": 3,
+      "willMacAddressChange": false,
+      "willMacAddressChangeWhenOTAFails": false,
+      "isUnpairRequired": false,
+      "isRestoreBondRequired": false,
+      "isRefreshServiceRequired": true,
+      "delayForDFURetry": 5,
+      "dfuRetryMaxAttempts": 2,
+      "dfuRetryMaxAttemptsInLibLevel": 0,
+      "otaDeviceName": "ID206_OTA",
+      "isSecureDFU": true,
+      "isNordicChip": false,
+      "bandReqTimeToSettleAfterFlash": 25
+    },
+    "minBatteryPercentage": 30,
+    "commandTimeOut": 10
+  }
+}

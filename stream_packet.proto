@@ -1,0 +1,18 @@
+ syntax = "proto3";
+package audio;
+
+option java_package = "com.tita.oke.data.pt3";
+option java_outer_classname = "StreamPacket";
+
+// 定义音频数据类型
+enum ByteType {
+  STT = 0;  // 用于语音转文本
+  LID = 1;  // 用于语言识别
+}
+
+// 音频消息结构
+message AudioMessage {
+  ByteType byteType = 1;       // 数据类型
+  bytes byteContent = 2;      // 音频内容（原始 PCM/Opus 等）
+  string sentenceId = 3;        // 消息唯一标识
+}

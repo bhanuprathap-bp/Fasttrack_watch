@@ -1,0 +1,35 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "common/shared.proto";
+
+option java_package = "com.cuezen.tower.profile";
+
+/**
+Participant Profile information
+*/
+message ParticipantProfile{
+  // Unique message id
+  string id = 1;
+  // Timestamp when this discrete event was recorded
+  DiscreteEventInfo event_info = 2;
+  // Participant meta information
+  ParticipantInfo participant_info = 3;
+  // Participant first name
+  string first_name = 9;
+  // Participant last name
+  string last_name = 10;
+  // Participant email
+  string email = 11;
+  // Participant mobile
+  string mobile = 12;
+  // Participant year of birth
+  int32 year_of_birth = 13;
+  // Participant month of birth
+  int32 month_of_birth = 14;
+  // Participant day of birth
+  int32 day_of_birth = 15;
+  // Participant sex
+  string sex = 16;
+}

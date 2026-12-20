@@ -1,0 +1,27 @@
+[
+  {
+    "code": "ic_india",
+    "name": "English(India)",
+    "id": "en-IN"
+  },
+  {
+    "code": "ic_australia",
+    "name": "English(Australia)",
+    "id": "en-AU"
+  },
+  {
+    "code": "ic_canada",
+    "name": "English(Canada)",
+    "id": "en-CA"
+  },
+  {
+    "code": "ic_uk",
+    "name": "English(United Kingdom)",
+    "id": "en-GB"
+  },
+  {
+    "code": "ic_us",
+    "name": "English(United States)",
+    "id": "en-US"
+  }
+]

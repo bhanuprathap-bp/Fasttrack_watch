@@ -1,0 +1,23 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "common/shared.proto";
+
+option java_package = "com.cuezen.tower.body";
+
+/**
+Participant BodyFat percentage on a specified timestamp
+*/
+message BodyFat{
+  // Unique message id
+  string id = 1;
+  // Timestamp when this discrete event was recorded
+  DiscreteEventInfo event_info = 2;
+  // Participant meta information
+  ParticipantInfo participant_info = 3;
+  // BodyFat Value
+  double value = 9;
+  // Unit for measuring BodyFat
+  string unit = 10;
+}

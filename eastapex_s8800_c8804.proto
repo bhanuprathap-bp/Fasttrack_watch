@@ -1,0 +1,383 @@
+//协议版本号: V1.0.0
+//服务UUID：8800  特征值UUID:8801 , 小数据通道，上位机主动发起通信
+// 	说明：（结构名开头字母: u代表固件单向发往上位机，d代表上位机单向发往固件，ud代表上位机与固件双向通信该结构）
+//	流程：上位机根据每个id的 业务需求发送write request或read  request，固件对于发送respond。
+
+syntax = "proto3";
+option java_package = "proto2java";
+
+//id = 46 ：App发起运动(App地图地图需要参与)
+//	write request：   (上位机--->固件 id：46)		respond：（固件--->上位机 id：1） 
+//	read  request:     不支持			respond：不支持
+message ud8801_app_launch_map_sport
+{
+
+  enum sport_type
+  {
+    ourdoor_default = 0;      //户外默认，只为了满足PB规则:第一个枚举必须为0
+    ourdoor_walking = 1;      //户外步行
+    ourdoor_running = 2;      //户外跑步
+    ourdoor_on_foot = 3;      //户外徒步
+    ourdoor_on_mountaineering = 4;  //户外登山
+    ourdoor_trail_running = 5;    //户外越野跑
+    ourdoor_cycling = 6;      //户外单车
+  }
+  uint32 status = 1;        // 运动状态：0关闭 1开启 2暂停
+  sport_type e_sport_type = 2;      // 运动类型
+  uint32 interval = 3;      // 手表上报数据间隔时长(默认5秒)：（单位：秒）
+  uint32 checkSport = 4;      // 检测状态 (不开启运动,只检测运动是否可以开启)
+}
+
+
+//id = 47 ：App运动发送数据
+//	write request：   (上位机--->固件 id：47)		respond：（固件--->上位机 id：1） 
+//	read  request:     不支持			respond：不支持
+message ud8801_app_launch_map_sport_details
+{
+
+  uint32 duration = 1;        //当前总运动时长(单位:秒)
+  uint32 distance = 2;        //当前总距离（单位:厘米）
+  uint32 pace = 3;        //当前配速（单位: S/KM）
+}
+
+//id = 48 ：启动手表测量（App主动开启）
+//	write request：   (上位机--->固件 id：48)   respond：（固件--->上位机 id：1） 
+//	read  request:     不支持			  respond：  不支持
+message ud8801_app_ops
+{
+  enum app_ops_type
+  {
+    default_type = 0;          // 默认类型 只为了满足PB规则:第一个枚举必须为0
+    hr = 1;        // 心率
+    stress = 2;      // 压力
+    blood_oxygen = 3;    // 血氧
+    breathe = 4;      // 呼吸
+  }
+  app_ops_type e_app_ops_type = 1;    //操作类型
+  uint32 sw = 2;        //0停止，1开启
+}
+
+
+//id = 49 ：单独获取大数据命令 （发送完成发送命令 8802发送id = 2001：8803大数据传输完成）
+//	write request：   (上位机--->固件 id：49)  respond：（固件--->上位机 id：1） 
+//	read  request:     不支持			respond：  不支持
+message ud8801_only_get_big_data
+{
+  enum big_data_type
+  {
+    default_data = 0;                    // 默认数据 只为了满足PB规则:第一个枚举必须为0
+    steps_data = 1;                    // 步数数据
+    sleep_data = 2;                          // 睡眠数据
+    hr_data = 3;                              // 心率数据
+    gps_data = 4;                      // GPS数据
+    multi_sports_data = 5;                  // 多运动数据
+    blood_oxygen_data_data = 6;              // 血氧数据
+    stress_data = 7;                            // 压力数据
+    step_freq_data = 8;                      // 步频数据
+    step_pace_data = 9;                    // 配速数据
+    resting_hr_data = 10;                  // 静态心率数据
+    habit_tracker_data = 11;            // 习惯数据
+  }
+  big_data_type e_big_data_type = 1;    // 数据类型
+}
+
+
+//id = 50 ：自动睡眠血氧监测（夜间血氧监测）
+//	write request：   (上位机--->固件 id：50)   	respond：（固件--->上位机 id：1） 
+//	read  request:    (上位机--->固件 id：2)		respond：（固件--->上位机 id：50）
+message ud8801_sleep_blood_oxygen_monitor
+{
+  uint32 sw = 1;        // 0关，1开
+  uint32 interval = 2;      // 间隔时间，默认半小时：30（单位：分钟），范围（30、45、60、90、120）
+}
+
+//id = 51 ：自动压力监测
+//	write request：   (上位机--->固件 id：51)   	respond：（固件--->上位机 id：1） 
+//	read  request:    (上位机--->固件 id：2)		respond：（固件--->上位机 id：51）
+message ud8801_stress_monitor
+{
+  uint32 sw = 1;        //0关，1开
+  uint32 interval = 2;      // 间隔时间，单位：分钟(最低不少于60分钟)
+}
+
+
+//id = 52 ：实时数据开关
+//	write request：   (上位机--->固件 id：52)   	respond：（固件--->上位机 id：1） 
+//	read  request:     不支持				respond： 不支持
+message ud8801_send_real_time_data
+{
+  uint32 sw = 1;        //0关，1开
+}
+
+
+
+enum sport_type
+{
+  ourdoor_null = 0;    //空
+  ourdoor_walking = 1;      //户外步行
+  ourdoor_running = 2;      //户外跑步
+  ourdoor_on_foot = 3;      //户外徒步
+  ourdoor_on_mountaineering = 4;  //户外登山
+  ourdoor_trail_running = 5;    //户外越野跑
+  ourdoor_cycling = 6;      //户外单车
+  outdoor_swimming = 7;    //户外游泳
+  indoor_walking = 8;      //室内步行
+  indoor_running = 9;      //室内跑步
+  indoor_exercise = 10;      //室内锻炼
+  indoor_cycling = 11;      //室内单车
+  elliptical = 12;      //椭圆机
+  yoga = 13;        //瑜伽
+  rowing = 14;      //划船机
+  indoor_swimming = 15;    //室内游泳
+  od_rock = 16;    //攀岩
+  od_skate = 17;   //滑板
+  od_roller = 18;    //轮滑
+  od_parkour = 19;   //跑酷
+  od_parachute = 20;   //跳伞
+  train_HIT = 21;      //HIIT
+  train_weight = 22;     //举重
+  train_plank = 23;      //平板支撑
+  train_jumping = 24;      //开合跳
+  train_stair = 25;      //爬楼机
+  train_core = 26;     //核心训练
+  train_flex = 27;     //柔韧训练
+  train_pilates = 28;      //普拉提
+  train_stretch = 29;      //拉伸
+  train_strength = 30;     //力量训练
+  train_cross = 31;      //交叉训练
+  train_dumbbell = 32;     //哑铃训练
+  train_deadlift = 33;     //硬拉
+  train_sit = 34;      //仰卧起坐
+  train_funcition = 35;      //功能性训练
+  train_upper = 36;      //上肢训练
+  train_lower = 37;      //下肢训练
+  train_abs = 38;      //腹肌训练
+  train_back = 39;     //背部训练
+  water_sailboat = 40;     //帆船
+  water_sup = 41;      //浆板
+  water_polo = 42;     //水球
+  water_thrash = 43;     //划水
+  water_kayak = 44;      //皮划艇
+  water_drifting = 45;     //漂流
+  water_boating = 46;      //划船
+  water_fin = 47;      //蹼泳
+  water_diving = 48;     //跳水
+  water_artistic = 49;     //花样游泳
+  water_snorkel = 50;      //潜水
+  water_kitesurfing = 51;      //风筝冲浪
+  water_atv = 52;      //沙滩车
+  water_beach = 53;      //沙滩足球
+  dance_dance = 54;      //舞蹈
+  dance_delly = 55;      //肚皮舞
+  dance_gymnastics = 56;     //体操
+  dance_aerobics = 57;     //健身操
+  dance_hip_hop = 58;      //街舞
+  fight_boxing = 59;       //拳击
+  fight_wushu = 60;        //武术
+  fight_wrestling = 61;        //摔跤
+  fight_taichi = 62;       //太极
+  fight_muay_thai = 63;        //泰拳
+  fight_judo = 64;       //柔道
+  fight_taekwondo = 65;        //跆拳道
+  fight_karate = 66;       //空手道
+  fight_free_sparring = 67;        //自由搏击
+  ball_soccer = 68;      //足球
+  ball_basketball = 69;      //篮球
+  ball_volleyball = 70;      //排球
+  ball_badminton = 71;     //羽毛球
+  ball_pingpong = 72;      //乒乓球
+  ball_cricket = 73;     //板球
+  ball_football = 74;      //橄榄球
+  ball_racqurball = 75;      //墙球
+  ball_handball = 76;      //手球
+  ball_squash = 77;      //壁球
+  ball_shuttlecock = 78;     //毽球
+  ball_raga = 79;      //藤球
+  snow_board = 80;     //雪车
+  snow_skis = 81;      //双板滑雪
+  snow_puck = 82;      //冰球
+  snow_skate = 83;     //滑冰
+  snow_curling = 84;     //冰壶
+  snow_mobile = 85;      //单板滑雪
+  snow_sled = 86;      //雪橇
+  leisure_meditation = 87;     //冥想
+  leisure_kendo = 88;      //剑道
+  leisure_fence = 89;      //击剑
+  leisure_bowling = 90;      //保龄球
+  leisure_billiards = 91;      //台球
+  leisure_archery = 92;      //射箭
+  leisure_darts = 93;      //飞镖
+  leisure_horse = 94;      //骑马
+  leisure_hula = 95;     //呼啦圈
+  leisure_kite = 96;     //放风筝
+  leisure_fishing = 97;      //钓鱼
+  leisure_fribee = 98;     //飞盘
+  leisure_equestrian = 99;     //马术
+  leisure_racing = 100;     //赛车
+  other_free = 101;     //自由锻炼
+  other_rope = 102;     //跳绳
+  other_climb = 103;      //上楼梯
+  other_push = 104;     //拔河
+  other_horizontal = 105;     //单杠
+  other_parallel = 106;     //双杠
+  tennis = 107;      //网球
+  baseball = 108;      //棒球
+  hockey = 109;      //曲棍球
+  custom_sport = 110;      //自定义运动
+  mark_time = 111;      //踏步
+  walking_machine = 112;    //漫步机
+  athletics = 113;      //田径
+  lumbar_abdomen_training = 114;    //腰腹训练
+  latin_dance = 115;      //拉丁舞
+  ballet = 116;      //芭蕾
+  golf = 117;        //高尔夫
+  folk_dance = 118;      //民族舞
+  lacrosse = 119;      //长曲棍球
+  softball = 120;      //垒球
+  peak_ball = 121;      //匹克球
+  trampoline = 122;      //蹦床
+  parkour = 123;      //酷跑
+  push_up = 124;      //俯卧撑
+  high_jump = 125;      //跳高
+  long_jump = 126;      //跳远
+  id_running = 127;      //室内跑步	 :  Indoor Running
+  fast_walking = 128;      //户外健走 :  Fast Walking
+  id_walking = 129;      //室内健走	 :  Indoor walking
+  bmx = 130;          //小轮车 :  BMX
+  aerobic_training = 131;    //有氧训练	 :  Aerobic Training
+  anaerobic_training = 132;  //无氧训练 :  Anaerobic Training
+  mix_aerobic = 133;      //混合有氧	 :  Mix Aerobic
+  hunting = 134;        //打猎 :  Hunting
+  walk_the_dog = 135;      //遛狗 :  Walk the Dog
+  bungee_jumping = 136;    //蹦极跳 :  Bungee Jumping
+  motor_boat = 137;      //摩托艇 :  MotorBoat
+  outdoor_ice_skating = 138;  //户外溜冰	 :  Outdoor Ice Skating
+  indoor_ice_skating = 139;  //室内溜冰	 :  Indoor Ice Skating
+  biathlon = 140;        //冬季两项 :  Biathlon
+  croquet = 141;        //门球 :  Croquet
+  volleyball = 142;      //沙滩排球	 :  Volleyball
+  dodge_ball = 143;      //躲避球 :  Dodge Ball
+  american_football = 144;  //美式足球	 :  Football
+  social_dancing = 145;    //交谊舞 :  Social Dancing
+  zumba = 146;        //尊巴 :  Zumba
+  disco = 147;        //迪斯科 :  Disco
+  waltz = 148;        //华尔兹 :  Waltz
+  jazz_dance = 149;      //爵士舞 :  Jazz Dance
+  tango = 150;        //探戈 :  Tango
+  tap_dance = 151;      //踢踏舞 :  Tap Dance
+  show_jumper = 152;      //障碍赛 :  Show Jumper
+  climbing = 153;        //攀爬 :  		climbing
+  water_surfing = 154;    //冲浪 :  		Surfing
+  square_dancing = 155;    //广场舞 :  	Square Dancing
+  downhillskiing = 156;    //高山滑雪 :  	Alpine Skiing
+
+}
+//id = 54 ：APP启动手表运动（投屏运动）
+//	write request：   (上位机--->固件 id：54)   	respond：（固件--->上位机 id：1） 
+//	read  request:     不支持				respond： 不支持
+message ud8801_app_launch_screen_sport
+{
+
+  sport_type e_sport_type = 1;    // 运动类型
+  uint32 status = 2;        // 运动状态：0结束 1开启 2暂停 3继续
+  uint32 interval = 3;      // 手表上报数据间隔时长(默认5秒)：（单位：秒）
+}
+
+//id = 55 ：经期提醒
+//	write request：   (上位机--->固件 id：55)   	respond：（固件--->上位机 id：1） 
+//	read  request:     (上位机--->固件 id：2) 		respond：（固件--->上位机 id：55） 
+message ud8801_menstrual_reminder
+{
+  uint32 menstrual_begin_sw = 1;    //经期开始提醒开关, 默认关闭
+  uint32 menstrual_end_sw = 2;      //经期结束提醒开关, 默认关闭
+  uint32 easy_pregnancy_begin_sw = 3;    //易孕期开始提醒开关, 默认关闭
+  uint32 easy_pregnancy_end_sw = 4;    //易孕期结束提醒开关, 默认关闭
+  uint32 ovulation_day_sw = 5;      //排卵日提醒开关，默认关闭
+}
+//id = 56 ：删除自定义（在线）表盘
+//	write request：  (上位机--->固件 id：56)   	respond：（固件--->上位机 id：1）
+//	read  request:    不支持		respond：不支持
+message ud8801_watch_face_delete
+{
+  string user_wf_id = 1;      //自定义表盘id
+}
+//id = 57 ：运动心率报警
+//	write request：   (上位机--->固件 id：57)  		respond：（固件--->上位机 id：1）
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：57）
+message ud8801_sport_hr
+{
+  uint32 sw = 1;        //开关： 0关闭 1打开
+  uint32 max_hr = 2;      //心率上限值
+  uint32 min_hr = 3;      //心率下限值
+}
+//id = 58 ：紧急联系人
+//	write request：    (上位机--->固件 id：58)  	respond：（固件--->上位机 id：1）
+//	read  request:     (上位机--->固件 id：2)		respond：（固件--->上位机 id：58）
+message ud8801_sos
+{
+  string name = 1;      //名字
+  string num = 2;      //号码
+}
+//id = 59 ：经典蓝牙BT操作
+//	write request：   (上位机--->固件 id：59)   respond：（固件--->上位机 id：1）
+//	read  request:    (上位机--->固件 id：2)	respond：（固件--->上位机 id：59）
+message ud8801_bt_ops
+{
+  enum bt_status_type
+  {
+    off = 0;            // 关闭
+    on = 1;      // 打开
+    on_connect = 2;    // 打开  (已连接)
+  }
+  bt_status_type e_bt_status_type = 1;    //经典蓝牙BT操作
+}
+//id = 60 ：用户自定义回复消息
+//	write request：   (上位机--->固件 id：60)   respond：（固件--->上位机 id：1）
+//	read  request:    (上位机--->固件 id：2)	respond：（固件--->上位机 id：60）
+message ud8801_user_msg
+{
+  message  index
+  {
+    string msg = 1;      //用户消息（协议最大64字节）
+  }
+  repeated index s_index = 1;      //通信包（协议最大10个）
+}
+//id = 61 ：固件log的bin
+//	write request：    不支持  					respond：  不支持
+//	read  request:     (上位机--->固件 id：61)	respond：（固件--->上位机 id：61）
+message ud8801_user_log_bin
+{
+  bytes log_data = 1;      //死机信息
+}
+
+//id = 62 ：获取固件BT的Mac地址（只支持Android，IOS永远不能发这条协议）
+//	write request：    不支持  					respond：  不支持
+//	read  request:     (上位机--->固件 id：2)	respond：（固件--->上位机 id：62）
+message ud8801_bt_mac
+{
+  string bt_mac = 1;      //bt的Mac地址
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

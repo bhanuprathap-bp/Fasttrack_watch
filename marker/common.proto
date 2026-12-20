@@ -1,0 +1,193 @@
+syntax = "proto3";
+package nudgestream.schema.marker;
+
+option java_multiple_files = true;
+option java_package = "com.cuezen.schema.marker";
+
+message MarkerMeta {
+  // Unique identifier for the MarkerSpec
+  string id = 1;
+  // Name of the Marker
+  string name = 2;
+  // Unique Marker version
+  int32 version = 3;
+  // Marker description
+  string description = 4;
+  // Type of marker, i.e. "profile", "behavior", "bio" and "measure"
+  // The types are fixed and should rarely change unless there are significant
+  // updates to the underlying data schema
+  string type = 5;
+  // Topic of marker, which is the second level of categorization
+  // A Topic belongs to a Type, and represents health topics (e.g. physical
+  // activity, diabetes, BMI) or other "topical" groupings of markers (e.g. age,
+  // sex).
+  string topic = 6;
+  // Markerset for each of the markers
+  string markerset = 7;
+  //Turn on/off marker computation
+  bool enabled = 8;
+  // Frequency of eventual evaluation time for the Marker.
+  EvaluationTime evaluate_at = 9;
+
+  // Configuration for validity of the marker. This is used to determine the valid_from,
+  // valid_to and expires_at for all the MarkerMemberships
+  TemporalValidityConfig temporal_validity_config = 10;
+}
+
+/**
+Enum for the day type. This could be used for some rules with specific MarkerGroups
+e.g. A MarkerGroup for some specific program like "Weekend Aerobics" is only valid on weekends
+ */
+enum DayType {
+  WEEKDAY = 0;
+  WEEKEND = 1;
+  PUBLIC_HOLIDAY = 2;
+}
+
+/**
+Evaluation schedule for the markers. The marker memberships can be evaluated continuously, but there maybe
+some marker memberships which needs be pushed to downstream systems immediately (like location)
+Some marker memberships needs to wait for certain period of time before being published to downstream systems.
+e.g. Last 7 days average steps count
+ */
+enum EvaluationTime {
+  ANYTIME = 0;//useful for onEvent scenarios
+  YEARLY = 1;//
+  MONTHLY = 2;
+  DAILY = 3;
+  HALF_DAY = 4;
+  HOURLY = 5;
+  THIRTY_MINUTES = 6;
+  FIFTEEN_MINUTES = 7;
+  MINUTELY = 8;
+}
+
+/**
+The data source details required for the marker computation.
+ */
+message DataCatalog {
+  // Name of the data source
+  string table_name = 1;
+  // Number of days of data required for the marker computation
+  int32 number_of_days = 2;
+  // Start date of the data required for the marker computation
+  Date start_date = 3;
+}
+
+/**
+Pipe is a named query which can be used to execute the query and the results of the query is made available as view using the name.
+ */
+message Pipe {
+  // Name of the pipe
+  string name = 1;
+  // The data source for the pipe. This can either be data catalog or another pipe
+  string source = 2;
+  // The query to be executed
+  string query = 3;
+}
+
+/**
+Marker is a binary attribute/value indicating the category/bin.
+ */
+message Marker {
+  // Unique identifier for the Marker
+  string id = 1;
+  // Topic for the Marker
+  string topic = 2;
+  // Markerset for the Marker
+  string markerset = 3;
+  // Name of the Marker(Short name without spaces)
+  string name = 4;
+  // Full name of the Marker
+  string fullname = 5;
+  // Description of the Marker
+  string description = 6;
+  // Code for the Marker (Currently kept for backward compatibility)
+  string code = 7;
+  // Availability of the Marker
+  bool available = 8;
+  // Sort order of the Marker within the MarkerGroup
+  int32 sort = 9;
+  // Version of the Marker
+  int32 version = 10;
+  // Evaluation condition for the Marker
+  string evaluation_condition = 11;
+  // Enabled multiple non-exclusive markers
+  bool markerset_multi = 12;
+}
+
+message Field {
+  // Unique identifier for the Field
+  string id = 1;
+  // Topic for the Field
+  string topic = 2;
+  // Markerset for the Field
+  string markerset = 3;
+  // Name of the Field(Short name without spaces)
+  string name = 4;
+  // Full name of the Field
+  string fullname = 5;
+  // Description of the Field
+  string description = 6;
+  // Code for the Field (Currently kept for backward compatibility)
+  string code = 7;
+  // Availability of the Field
+  bool available = 8;
+  // Data type of the Field (e.g. "string", "int", "float")
+  FieldDataType datatype = 9;
+  // Version of the Field
+  int32 version = 10;
+  // Name of the field which needs to be projected from the marker_membership table
+  string evaluation_condition = 11;
+}
+
+// Represents a whole or partial calendar date, such as a birthday. The time of
+// day and time zone are either specified elsewhere or are insignificant. The
+// date is relative to the Gregorian Calendar. This can represent one of the
+// following:
+message Date {
+  // Year of the date. Must be from 1 to 9999, or 0 to specify a date without
+  // a year.
+  int32 year = 1;
+
+  // Month of a year. Must be from 1 to 12, or 0 to specify a year without a
+  // month and day.
+  int32 month = 2;
+
+  // Day of a month. Must be from 1 to 31 and valid for the year and month, or 0
+  // to specify a year by itself or a year and month where the day isn't
+  // significant.
+  int32 day = 3;
+}
+
+enum FieldDataType {
+  STRING = 0;
+  INTEGER = 1;
+  FLOAT = 2;
+}
+
+/**
+The configuration for computing the validity of the marker membership.
+valid_from_type: The type of the valid_from. It can be either FIXED_OFFSET or FIXED_START or LOOKUP
+FIXED_OFFSET : A specific time offset from the compute_date
+FIXED_START : A specific date
+LOOKUP : The valid_from is computed from the lookup_field available in the marker_membership table
+ */
+message TemporalValidityConfig {
+  // The type of the valid_from. It can be either FIXED_OFFSET or FIXED_START or LOOKUP
+  ValidFromType valid_from_type = 1;
+  // The fixed offset in days from the compute_date
+  int32 fixed_offset = 2;
+  // The lookup_field to be used for computing the valid_from
+  string lookup_field = 3;
+  // The fixed start date
+  string fixed_start = 4;
+  // The number of days after which the marker membership expires
+  int32 expires_after_config = 5;
+}
+
+enum ValidFromType {
+  FIXED_OFFSET = 0;
+  FIXED_START = 1;
+  LOOKUP = 2;
+}

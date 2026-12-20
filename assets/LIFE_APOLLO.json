@@ -1,0 +1,59 @@
+{
+  "dfuService": [
+    "0000FE59-0000-1000-8000-00805F9B34FB"
+  ],
+  "services": [
+    "00002760-08C2-11E1-9073-0E8AC72E2000",
+    "00002760-08C2-11E1-9073-0E8AC72E1001",
+    "4E71AA66-17AB-11ED-861D-0242AC121001",
+    "6E400001-B5A3-F393-E0A9-E50E24DCCA9E"
+  ],
+  "otaConfig": {
+    "processor": "AMBIC",
+    "isSdkBasedOTA": false,
+    "scan": {
+      "beforeOTA": {
+        "scanInterval": 5,
+        "delayForScan": 3,
+        "maxAttemptForScan": 4
+      },
+      "afterOTA": {
+        "scanInterval": 5,
+        "delayForScan": 3,
+        "maxAttemptForScan": 6
+      }
+    },
+    "connection": {
+      "beforeOTA": {
+        "connectionTimeOut": 5,
+        "maxAttemptForConnection": 2
+      },
+      "afterOTA": {
+        "connectionTimeOut": 5,
+        "maxAttemptForConnection": 4
+      },
+      "connectWithOutScan": false,
+      "recheckIntervalWhenBandIsPaired": 10,
+      "recheckIntervalWhenBandIsUnPaired": 15
+    },
+    "dfu": {
+      "fileExtension": ".bin",
+      "isCmdReqForDFUMode": false,
+      "maxAttemptsForOTACmd": 3,
+      "willMacAddressChange": false,
+      "willMacAddressChangeWhenOTAFails": false,
+      "isUnpairRequired": false,
+      "isRestoreBondRequired": false,
+      "isRefreshServicesRequired": false,
+      "delayForDFURetry": 30,
+      "dfuRetryMaxAttempts": 2,
+      "dfuRetryMaxAttemptsInLibLevel": 0,
+      "otaDeviceName": "TITAN_ECG OTA",
+      "isSecureDFU": true,
+      "isNordicChip": false,
+      "bandReqTimeToSettleAfterFlash": 10
+    },
+    "minBatteryPercentage": 30,
+    "commandTimeOut": 5
+  }
+}

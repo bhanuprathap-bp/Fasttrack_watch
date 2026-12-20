@@ -1,0 +1,46 @@
+{
+  "dashboard": {
+    "spindle_move_right": true,
+    "spindle_move_left": true,
+    "zetas": true,
+    "heart_rate": true,
+    "leaderboard": true,
+    "tasks": true,
+    "my_fitness": true
+  },
+  "spindle_move_left": {
+    "prev": false,
+    "next": true,
+    "skip": true
+  },
+  "spindle_move_right": {
+    "prev": true,
+    "next": true,
+    "skip": true
+  },
+  "zetas": {
+    "prev": true,
+    "next": true,
+    "skip": true
+  },
+  "heart_rate": {
+    "prev": true,
+    "next": true,
+    "skip": true
+  },
+  "leaderboard": {
+    "prev": true,
+    "next": true,
+    "skip": true
+  },
+  "tasks": {
+    "prev": true,
+    "next": true,
+    "skip": true
+  },
+  "my_fitness": {
+    "prev": true,
+    "next": false,
+    "skip": null
+  }
+}

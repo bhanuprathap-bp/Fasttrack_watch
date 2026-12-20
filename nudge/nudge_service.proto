@@ -1,0 +1,40 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "google/protobuf/timestamp.proto";
+import "common/shared.proto";
+import "nudge/nudge.proto";
+import "nudge/nudge_feedback.proto";
+import "google/protobuf/empty.proto";
+
+option java_package = "com.cuezen.tower.nudge";
+
+/*
+  NudgeQueryService is the service that is used to fetch nudge messages. This includes two APIs:
+  <br>
+  <b>FetchNudges</b>: Fetches Nudge Messages based on the Nudge Delivery Channel and Target date
+  <br>
+  <b>FetchNudgesByParticipant</b>: Fetches Nudge Messages based on the Nudge Delivery Channel, Target date and Participant Id
+ */
+service NudgeQueryService {
+  // Fetches Nudge Messages as stream based on the Nudge Delivery Channel and Target date
+  rpc FetchNudges (NudgeQueryRequest) returns (stream NudgeQueryResponse);
+
+  // Fetches Nudge Messages for Participant Id on a Nudge Delivery Channel & Target date
+  rpc FetchNudgesByParticipant (NudgeQueryByParticipantRequest) returns (NudgeQueryResponse);
+}
+
+/*
+  NudgeTelemetryService is the service that is used to add nudge feedback and tracking information. This includes two APIs:
+  <br>
+  <b>AddNudgeTracking</b>: Add Nudge Tracking Information for a Nudge Message
+  <br>
+  <b>AddNudgeFeedback</b>: Add Nudge Feedback Information for a Nudge Message
+ */
+service NudgeTelemetryService {
+  // Add Nudge Tracking Information for a Nudge Message
+  rpc AddNudgeTracking (NudgeTrackingEvents) returns (google.protobuf.Empty);
+  // Add Nudge Feedback Information for a Nudge Message
+  rpc AddNudgeFeedback (NudgeFeedbackEvents) returns (google.protobuf.Empty);
+}

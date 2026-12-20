@@ -1,0 +1,480 @@
+//协议版本号: V1.0.0
+//服务UUID：8800  特征值UUID:8803 , 大数据通道，固件端主动发起通信
+// 	说明：（结构名开头字母: u代表固件单向发往上位机，d代表上位机单向发往固件，ud代表上位机与固件双向通信该结构）
+//	流程： 固件端 发送对应的数据包。id = 3001/id = 3002/id = 3003...
+//          	上位机收到每一个数据包，每一个数据包需要回应: id = 3000/id = 3002/id = 3003...，e_common_flag复制收到数据包中的e_common_flag.
+
+syntax = "proto3";
+option java_package = "proto2java";
+enum common_flag
+{
+  begin = 0;          //起始包
+  proceed = 1;        //中间包
+  end = 2;          //结束包
+  begin_end = 3;        //开始即结束包
+}
+
+//id = 3000 上位机统一回应协议
+//	write request：（固件--->上位机 id：3001/3002...）	respond：  (上位机--->固件 id：3000)  
+//	read  request:    不支持  			respond：  不支持  	
+message d8803_data_respond
+{
+  uint32 request_id = 1;      //数据需求
+  common_flag e_common_flag = 2;    //标志
+}
+
+
+//id = 3001 : 运动数据
+//	write request：（固件--->上位机 id：3001）	respond： (上位机--->固件 id：3000)
+//	read  request:    不支持  			respond：不支持
+message u8803_sport_data
+{
+  common_flag e_common_flag = 1;    //标志
+  message  index
+  {
+    uint32 time_stamp = 1;    //时间戳
+    uint32 steps = 2;      //运动数据：步数
+    uint32 calorie = 3;      //运动数据：卡路里（单位:小卡)
+    uint32 distance = 4;      //运动数据：距离 （单位:厘米）
+    uint32 duration = 5;      //运动数据：运动时长(单位:秒)
+    uint32 average_heart_rate = 6;    //运动数据：平均心率
+  }
+  repeated index s_index = 2;      //运动包（大小详见对应OPTIONS文件）
+}
+
+
+//id = 3002 : 睡眠数据
+//	write request：（固件--->上位机 id：3002）	respond： (上位机--->固件 id：3000)
+//	read  request:    不支持  			respond：不支持
+message u8803_sleep_data
+{
+  common_flag e_common_flag = 1;    //标志
+  message  index
+  {
+    uint32 time_stamp = 1;    //时间戳
+    enum sleep_node
+    {
+      activity = 0;    // 活动状态
+      enter = 1;      // 进入睡眠 (!!!)
+      wake = 2;      // 睡眠中途醒来
+      rem = 3;      // 快速眼动
+      light = 4;      // 浅睡
+      deep = 5;      // 深睡
+      quit = 6;      // 退出睡眠(!!!)
+      unknown = 7;    // 未知
+      summary = 8;    // 睡眠摘要
+    }
+    sleep_node e_sleep_node = 2;    //睡眠node
+  }
+  repeated index s_index = 2;      //睡眠包（大小详见对应OPTIONS文件）
+}
+
+//id = 3003 : 心率数据
+//	write request：（固件--->上位机 id：3003）	respond： (上位机--->固件 id：3000)
+//	read  request:    不支持  			respond：不支持
+message u8803_hr_data
+{
+  common_flag e_common_flag = 1;    //标志
+  message  index
+  {
+    uint32 time_stamp = 1;    //时间戳
+    uint32 hr_value = 2;      //心率值
+  }
+  repeated index s_index = 2;      //心率包（大小详见对应OPTIONS文件）
+}
+
+//id = 3004 : GPS数据
+//	write request：（固件--->上位机 id：3004）	respond： (上位机--->固件 id：3000)
+//	read  request:    不支持  			respond：不支持
+message u8803_gps_data
+{
+  common_flag e_common_flag = 1;    //标志
+  message  index
+  {
+    uint32 time_stamp = 1;    //时间戳
+    double latitude = 2;      //纬度
+    double longitude = 3;    //经度
+  }
+  repeated index s_index = 2;      //gps包（大小详见对应OPTIONS文件）
+}
+
+//id = 3005 : 多运动数据
+//	write request：（固件--->上位机 id：3005）	respond： (上位机--->固件 id：3000)
+//	read  request:    不支持  			respond：不支持
+message u8803_multi_sports_data
+{
+  common_flag e_common_flag = 1;    //标志
+  enum type
+  {
+    daily = 0;        //日常运动
+    ourdoor_walking = 1;      //户外步行
+    ourdoor_running = 2;      //户外跑步
+    ourdoor_on_foot = 3;      //户外徒步
+    ourdoor_on_mountaineering = 4;  //户外登山
+    ourdoor_trail_running = 5;    //户外越野跑
+    ourdoor_cycling = 6;      //户外单车
+    outdoor_swimming = 7;    //户外游泳
+    indoor_walking = 8;      //室内步行
+    indoor_running = 9;      //室内跑步
+    indoor_exercise = 10;      //室内锻炼
+    indoor_cycling = 11;      //室内单车
+    elliptical = 12;      //椭圆机
+    yoga = 13;        //瑜伽
+    rowing = 14;      //划船机
+    indoor_swimming = 15;    //室内游泳
+
+    od_rock = 16;    //攀岩
+    od_skate = 17;   //滑板
+    od_roller = 18;    //轮滑
+    od_parkour = 19;   //跑酷
+    od_parachute = 20;   //跳伞
+    train_HIT = 21;      //HIIT
+    train_weight = 22;     //举重
+    train_plank = 23;      //平板支撑
+    train_jumping = 24;      //开合跳
+    train_stair = 25;      //爬楼机
+    train_core = 26;     //核心训练
+    train_flex = 27;     //柔韧训练
+    train_pilates = 28;      //普拉提
+    train_stretch = 29;      //拉伸
+    train_strength = 30;     //力量训练
+    train_cross = 31;      //交叉训练
+    train_dumbbell = 32;     //哑铃训练
+    train_deadlift = 33;     //硬拉
+    train_sit = 34;      //仰卧起坐
+    train_funcition = 35;      //功能性训练
+    train_upper = 36;      //上肢训练
+    train_lower = 37;      //下肢训练
+    train_abs = 38;      //腹肌训练
+    train_back = 39;     //背部训练
+    water_sailboat = 40;     //帆船
+    water_sup = 41;      //浆板
+    water_polo = 42;     //水球
+    water_thrash = 43;     //划水
+    water_kayak = 44;      //皮划艇
+    water_drifting = 45;     //漂流
+    water_boating = 46;      //划船
+    water_fin = 47;      //蹼泳
+    water_diving = 48;     //跳水
+    water_artistic = 49;     //花样游泳
+    water_snorkel = 50;      //潜水
+    water_kitesurfing = 51;      //风筝冲浪
+    water_atv = 52;      //沙滩车
+    water_beach = 53;      //沙滩足球
+    dance_dance = 54;      //舞蹈
+    dance_delly = 55;      //肚皮舞
+    dance_gymnastics = 56;     //体操
+    dance_aerobics = 57;     //健身操
+    dance_hip_hop = 58;      //街舞
+    fight_boxing = 59;       //拳击
+    fight_wushu = 60;        //武术
+    fight_wrestling = 61;        //摔跤
+    fight_taichi = 62;       //太极
+    fight_muay_thai = 63;        //泰拳
+    fight_judo = 64;       //柔道
+    fight_taekwondo = 65;        //跆拳道
+    fight_karate = 66;       //空手道
+    fight_free_sparring = 67;        //自由搏击
+    ball_soccer = 68;      //足球
+    ball_basketball = 69;      //篮球
+    ball_volleyball = 70;      //排球
+    ball_badminton = 71;     //羽毛球
+    ball_pingpong = 72;      //乒乓球
+    ball_cricket = 73;     //板球
+    ball_football = 74;      //橄榄球
+    ball_racqurball = 75;      //墙球
+    ball_handball = 76;      //手球
+    ball_squash = 77;      //壁球
+    ball_shuttlecock = 78;     //毽球
+    ball_raga = 79;      //藤球
+    snow_mobile = 80;      //单板滑雪
+    snow_skis = 81;      //双板滑雪
+    snow_puck = 82;      //冰球
+    snow_skate = 83;     //滑冰
+    snow_curling = 84;     //冰壶
+    snow_board = 85;     //雪车
+    snow_sled = 86;      //雪橇
+    leisure_meditation = 87;     //冥想
+    leisure_kendo = 88;      //剑道
+    leisure_fence = 89;      //击剑
+    leisure_bowling = 90;      //保龄球
+    leisure_billiards = 91;      //台球
+    leisure_archery = 92;      //射箭
+    leisure_darts = 93;      //飞镖
+    leisure_horse = 94;      //骑马
+    leisure_hula = 95;     //呼啦圈
+    leisure_kite = 96;     //放风筝
+    leisure_fishing = 97;      //钓鱼
+    leisure_fribee = 98;     //飞盘
+    leisure_equestrian = 99;     //马术
+    leisure_racing = 100;     //赛车
+    other_free = 101;     //自由锻炼
+    other_rope = 102;     //跳绳
+    other_climb = 103;      //上楼梯
+    other_push = 104;     //拔河
+    other_horizontal = 105;     //单杠
+    other_parallel = 106;     //双杠
+
+    tennis = 107;      //网球
+    baseball = 108;      //棒球
+    hockey = 109;      //曲棍球
+    custom_sport = 110;      //自定义运动
+    mark_time = 111;      //踏步
+    walking_machine = 112;    //漫步机
+    athletics = 113;      //田径
+    lumbar_abdomen_training = 114;    //腰腹训练
+    latin_dance = 115;      //拉丁舞
+    ballet = 116;      //芭蕾
+    golf = 117;        //高尔夫
+    folk_dance = 118;      //民族舞
+    lacrosse = 119;      //长曲棍球
+    softball = 120;      //垒球
+    peak_ball = 121;      //匹克球
+    trampoline = 122;      //蹦床
+    parkour = 123;      //酷跑
+    push_up = 124;      //俯卧撑
+    high_jump = 125;      //跳高
+    long_jump = 126;      //跳远
+
+    id_running = 127;      //室内跑步	 :  Indoor Running
+    fast_walking = 128;      //户外健走 :  Fast Walking
+    id_walking = 129;      //室内健走	 :  Indoor walking
+    bmx = 130;      //小轮车 :  BMX
+    aerobic_training = 131;    //有氧训练	 :  Aerobic Training
+    anaerobic_training = 132;    //无氧训练 :  Anaerobic Training
+    mix_aerobic = 133;      //混合有氧	 :  Mix Aerobic
+    hunting = 134;      //打猎 :  Hunting
+    walk_the_dog = 135;      //遛狗 :  Walk the Dog
+    bungee_jumping = 136;    //蹦极跳 :  Bungee Jumping
+    motor_boat = 137;      //摩托艇 :  MotorBoat
+    outdoor_ice_skating = 138;    //户外溜冰	 :  Outdoor Ice Skating
+    indoor_ice_skating = 139;    //室内溜冰	 :  Indoor Ice Skating
+    biathlon = 140;      //冬季两项 :  Biathlon
+    croquet = 141;      //门球 :  Croquet
+    volleyball = 142;      //沙滩排球	 :  Volleyball
+    dodge_ball = 143;      //躲避球 :  Dodge Ball
+    american_football = 144;    //美式足球	 :  Football
+    social_dancing = 145;    //交谊舞 :  Social Dancing
+    zumba = 146;      //尊巴 :  Zumba
+    disco = 147;      //迪斯科 :  Disco
+    waltz = 148;      //华尔兹 :  Waltz
+    jazz_dance = 149;      //爵士舞 :  Jazz Dance
+    tango = 150;      //探戈 :  Tango
+    tap_dance = 151;      //踢踏舞 :  Tap Dance
+    show_jumper = 152;      //障碍赛 :  Show Jumper
+    climbing = 153;        //攀爬 :  		climbing
+    water_surfing = 154;    //冲浪 :  		Surfing
+    square_dancing = 155;    //广场舞 :  	Square Dancing
+    downhillskiing = 156;    //高山滑雪 :  	Alpine Skiing
+
+    daily_ex = 32768;      //智慧运动: 日常运动
+    ourdoor_walking_ex = 32769;    //智慧运动: 户外步行
+    ourdoor_running_ex = 32770;    //智慧运动: 户外跑步
+    ourdoor_on_foot_ex = 32771;    //智慧运动: 户外徒步
+    ourdoor_on_mountaineering_ex = 32772;  //智慧运动: 户外登山
+    ourdoor_trail_running_ex = 32773;    //智慧运动: 户外越野跑
+    ourdoor_cycling_ex = 32774;    //智慧运动: 户外单车
+    outdoor_swimming_ex = 32775;    //智慧运动: 户外游泳
+    indoor_walking_ex = 32776;    //智慧运动: 室内步行
+    indoor_running_ex = 32777;    //智慧运动: 室内跑步
+    indoor_exercise_ex = 32778;    //智慧运动: 室内锻炼
+    indoor_cycling_ex = 32779;    //智慧运动: 室内单车
+    elliptical_ex = 32780;      //智慧运动: 椭圆机
+    yoga_ex = 32781;      //智慧运动: 瑜伽
+    rowing_ex = 32782;      //智慧运动: 划船机
+    indoor_swimming_ex = 32783;    //智慧运动: 室内游泳
+  }
+  message  index
+  {
+    type e_type = 1;      //运动类型
+    uint32 begin_time_stamp = 2;    //起始时间戳
+    uint32 end_time_stamp = 3;    //停止时间戳
+    uint32 steps = 4;      //步数
+    uint32 calorie = 5;      //卡路里（单位:小卡)
+    uint32 distance = 6;      //距离 （单位:厘米）
+    uint32 duration = 7;      //运动时长(单位:秒)
+    uint32 training_effect_normal = 8;  //训练效果 正常心率 时长(单位:秒)
+    uint32 training_effect_warmUp = 9;  //训练效果 热身心率 时长(单位:秒)
+    uint32 training_effect_fatconsumption = 10;//训练效果 消耗脂肪 时长(单位:秒)
+    uint32 training_effect_aerobic = 11;  //训练效果 有氧心率 时长(单位:秒)
+    uint32 training_effect_anaerobic = 12;  //训练效果 无氧心率 时长(单位:秒)
+    uint32 training_effect_limit = 13;    //训练效果 极限心率 时长(单位:秒)
+    uint32 average_heart_rate = 14;  //平均心率
+    float average_temperature = 15;  //平均体温（单位：摄氏度）
+    uint32 average_speed = 16;    //平均速度（单位: KM/H *100倍）
+    uint32 average_pace = 17;    //平均配速（单位: S/KM）
+    uint32 average_step_freq = 18;    //平均步频（单位: SPM 步每分钟）
+    uint32 average_stride = 19;    //平均步距（单位:厘米）
+    uint32 average_altitude = 20;    //平均海拔（单位:厘米）
+    uint32 average_heart_rate_max = 21;  //最大心率
+    uint32 average_heart_rate_min = 22;  //最小心率
+  }
+  repeated index s_index = 2;      //多运动包（大小详见对应OPTIONS文件）
+}
+
+//id = 3006 : 血氧数据
+//	write request：（固件--->上位机 id：3006）	respond： (上位机--->固件 id：3000)
+//	read  request:    不支持  			respond：不支持
+message u8803_blood_oxygen_data
+{
+  common_flag e_common_flag = 1;    //标志
+  message  index
+  {
+    uint32 time_stamp = 1;    //时间戳
+    uint32 blood_oxygen_value = 2;    //血氧值
+  }
+  repeated index s_index = 2;      //血氧包（大小详见对应OPTIONS文件）
+}
+
+//id = 3007 : 压力数据
+//	write request：（固件--->上位机 id：3007）	respond： (上位机--->固件 id：3000)
+//	read  request:    不支持  			respond：不支持
+message u8803_stress_data
+{
+  common_flag e_common_flag = 1;    //标志
+  enum type
+  {
+    stress_unkown = 0;                                // 未知
+    stress_relax = 1;                                // 放松
+    stress_normal = 2;                                // 正常
+    stress_middle = 3;                                // 中等
+    stress_high = 4;                                  // 高
+  }
+  message  index
+  {
+    uint32 time_stamp = 1;    //时间戳
+    uint32 stess_value = 2;    //压力值
+    type e_type = 3;      //压力等级
+  }
+  repeated index s_index = 2;      //压力包（大小详见对应OPTIONS文件）
+}
+
+//id = 3008 : 步频数据
+//	write request：（固件--->上位机 id：3008）	respond： (上位机--->固件 id：3000)
+//	read  request:    不支持  			respond：不支持
+message u8803_step_freq_data
+{
+  common_flag e_common_flag = 1;    //标志
+  message  index
+  {
+    uint32 time_stamp = 1;    //时间戳
+    uint32 step_freq_value = 2;    //步频值
+  }
+  repeated index s_index = 2;      //步频包（大小详见对应OPTIONS文件）
+}
+
+//id = 3009 : 配速数据
+//	write request：（固件--->上位机 id：3009）	respond： (上位机--->固件 id：3000)
+//	read  request:    不支持  			respond：不支持
+message u8803_step_pace_data
+{
+  common_flag e_common_flag = 1;    //标志
+  message  index
+  {
+    uint32 time_stamp = 1;    //时间戳
+    uint32 step_pace_value = 2;    //配速值
+    uint32 is_mile = 3;      //是否为英里配速;  0: 公里配速 1:英里配速
+  }
+  repeated index s_index = 2;      //配速包（大小详见对应OPTIONS文件）
+}
+
+//id = 3010 : 静态心率数据
+//	write request：（固件--->上位机 id：3010）	respond： (上位机--->固件 id：3000)
+//	read  request:    不支持  			respond：不支持
+message u8803_resting_hr_data
+{
+  common_flag e_common_flag = 1;    //标志
+  message  index
+  {
+    uint32 time_stamp = 1;    //时间戳
+    uint32 hr_value = 2;      //心率值
+  }
+  repeated index s_index = 2;      //心率包（大小详见对应OPTIONS文件）
+}
+
+
+//id = 3011 : 习惯数据
+//	write request：（固件--->上位机 id：3011）	respond： (上位机--->固件 id：3000)
+//	read  request:    不支持  			respond：不支持
+message u8803_habit_tracker_data
+{
+  common_flag e_common_flag = 1;    //标志
+  enum icon_id
+  {
+    study_01 = 0;
+    sleep_02 = 1;
+    study_03 = 2;
+    chores_04 = 3;
+    havefun_05 = 4;
+    drink_06 = 5;
+    sun_07 = 6;
+    teeth_08 = 7;
+    calendar_09 = 8;
+    piano_10 = 9;
+    fruit_11 = 10;
+    medicine_12 = 11;
+    draw_13 = 12;
+    target_14 = 13;
+    dog_15 = 14;
+    exercise_16 = 15;
+    bed_17 = 16;
+    tidyup_18 = 17;
+  }
+  enum flag
+  {
+    initial = 0;    //初始态
+    in_progress = 1;  //进行中
+    completed = 2;  //已完成
+    cancel = 3;    //已取消
+  }
+  message  index
+  {
+    uint32 time_stamp = 1;    //时间戳 （决定是哪一天的）
+    icon_id e_icon_id = 2;
+    uint32 begin_hour = 3;    //起始时间(时)
+    uint32 begin_minute = 4;    //起始时间(分)
+    uint32 end_hour = 5;      //结束时间(时)
+    uint32 end_minute = 6;    //结束时间(分)
+    uint32 R = 7;      //调色版RGB565 (R)
+    uint32 G = 8;      //调色版RGB565 (G)
+    uint32 B = 9;      //调色版RGB565 (B)
+    flag e_flag = 10;      //标志
+    string content = 11;      //自定义内容：最多支持64字节的utf8，字符串（大小详见对应OPTIONS文件）
+  }
+  repeated index s_index = 2;      //包（大小详见对应OPTIONS文件）
+}
+//id = 3012 : 睡眠得分数据
+//	write request：（固件--->上位机 id：3012）	respond： (上位机--->固件 id：3000)
+//	read  request:    不支持  			respond：不支持
+message u8803_sleep_score_data
+{
+  common_flag e_common_flag = 1;    //标志
+  message  index
+  {
+    uint32 sleep_score = 1;      //睡眠得分
+    uint32 begin_time_stamp = 2;    //睡眠起始时间戳
+    uint32 end_time_stamp = 3;    //睡眠停止时间戳
+  }
+  repeated index s_index = 2;      //睡眠得分包（大小详见对应OPTIONS文件）
+}
+//id = 3013 : 多运动心率数据
+//	write request：（固件--->上位机 id：3013）	respond： (上位机--->固件 id：3000)
+//	read  request:    不支持  			respond：不支持
+message u8803_multi_sports_hr_data
+{
+  common_flag e_common_flag = 1;    //标志
+  message  index
+  {
+    uint32 time_stamp = 1;      //时间戳
+    uint32 hr_value = 2;        //心率值
+  }
+  repeated index s_index = 2;      //心率包（大小详见对应OPTIONS文件）
+}
+
+//id = 3999 : 心率值上传（工具使用，非正式）
+//	write request：（固件--->上位机 id：3999）	respond：不支持
+//	read  request:    不支持  			respond：不支持
+message u8803_hr_test_data
+{
+  uint32 hr_value = 1;        //心率值
+}

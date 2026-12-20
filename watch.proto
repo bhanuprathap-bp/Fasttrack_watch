@@ -1,0 +1,827 @@
+syntax = "proto3";
+
+package SP;
+
+option java_package = "sp";
+option java_outer_classname = "SmartComm";
+option objc_class_prefix = "SCPT_";
+
+message Pro {
+    oneof opt {
+        ReadRequest read_request = 1;
+        WriteRequest write_request = 2;
+        Response response = 3;
+    }
+}
+
+message ReadRequest {
+    Code code = 1;
+
+    message Param {
+        oneof opt {
+            uint32 workout_dat_id = 1;
+            FlashRead flash_read = 2;
+        }
+    }
+    Param param = 2;
+}
+
+message WriteRequest {
+    Code code = 1;
+    Data data = 2;
+
+    message Param {
+        oneof opt {
+            uint32 test = 1;
+            bool clear_data = 2; //用于BindingInfo，是否清除手表数据
+        }
+    }
+    Param param = 3;
+}
+
+message Response {
+    Code code = 1;
+
+    enum Result {
+        SUCCEED = 0;
+        FAIL = 1;
+
+        RX2K_SUCCESS = 2;   //2k数据接收成功
+        RX2K_FAIL = 3;      //2k数据接收失败
+        RX_ALL_SUCCESS = 4; //固件数据全部接收成功
+        RX_ALL_FAIL = 5;    //固件数据全部接收失败
+        OTA_FORBIDDEN = 6;  //当前状态不允许OTA
+        FW_INVALID = 7;     //固件数据无效
+
+        REMIND_TIM_ERR = 8;     //提醒时间冲突
+        REMIND_CYC_ERR = 9;     //提醒周期冲突
+        REMIND_MAX_ERR = 10;    //提醒数量超过最大允许
+        REMIND_ID_ERR = 11;     //提醒ID错误
+
+        WORKOUT_RUNNING = 12;     //锻炼进行中
+    }
+    Result result = 2;
+
+    Data data = 3;
+}
+
+enum Code {
+    UNSPECIFIED = 0;
+    TIME = 1;
+    SERIAL_NUMBER = 2;
+    VERSION = 3;
+    FORMAT = 4;
+    WATCHFACE = 5;
+    BRIGHTNESS = 6;
+    SCREEN_TIME = 7;
+    BATTERY = 8;
+    VIBRATION = 9;
+    LANGUAGE = 10;
+    USER_INFO = 11;
+    GOAL = 12;
+    ACTIVITY = 13;
+    ACTIVITY_COUNT = 14;
+    SLEEP = 15;
+    SLEEP_COUNT = 16;
+    HEARTRATE = 17;
+    HEARTRATE_COUNT = 18;
+    HEARTRATE_MONITOR = 19;
+    SEDENTARY = 20;
+    WEATHER = 21;
+    NOTIFICATION = 22;
+    SWITCHES = 23;
+    BINDING_INFO = 24;
+    RESET = 25; //恢复出厂设置，没有data
+    OTA_INFO = 26;//初始化/查询OTA数据信息
+    OTA_ACK = 27; //OTA回应，只用于Response
+    GPS_DEBUG = 28;//GPS测试
+    NOTIFY_SWITCHES = 29;
+    BODY_TEMPERATURE_MONITOR = 30;
+    BODY_TEMPERATURE_DATA = 31;
+    BODY_TEMPERATURE_COUNT = 32;
+    SPO2_DATA = 33;
+    SPO2_COUNT = 34;
+    STRESS_DATA = 35;
+    STRESS_COUNT = 36;
+    WASH_HANDS = 37;
+    REMIND_ADD = 38;
+    REMIND_DEL = 39;
+    REMIND_EDIT = 40;
+    REMIND_CHECK = 41;
+    BLE_MAC = 42;
+    MUSIC = 43;
+    MUSIC_CONTRL = 44;
+    SMS_REPLY_SET = 45;
+    SMS_SEND = 46;
+    MENSTRUAL = 47;
+    WORKOUT = 48;
+    FIND_PHONE = 49;
+    WEATHE_CHECK = 50;
+    CALL_CONTROL = 51;
+    WORKOUT_COUNT = 52;
+    WORKOUT_DATA = 53;
+    WORKOUT_DETAIL_CNT = 54;
+    FACTORY_TEST = 55;
+    FLASH_READ = 56;
+    ADC_DEBUG = 57;
+    NST_DEBUG = 58;
+    CLEAR_LOG = 59;
+    HEARTRATE_REALTIME = 60;
+    CAMERA = 61;
+    CAMERA_CONTROLL = 62;
+    AGPS_REQ = 63;
+    AGPS_CHK = 64;
+    WATCHFACE_LIST = 65; //自定义和在线表盘id列表
+}
+
+message Data {
+    oneof opt {
+        SerialNumber serial_number = 1;
+        Version version = 2;
+        Time time = 3;
+        Format format = 4;
+        Watchface watchface = 5;
+        Brightness brightness = 6;
+        ScreenTime screen_time = 7;
+        Battery battery = 8;
+        Vibration vibration = 9;
+        Language language = 10;
+        UserInfo user_info = 11;
+        Goal goal = 12;
+        Activity activity = 13;
+        ActivityCount activity_count = 14;
+        Sleep sleep = 15;
+        SleepCount sleep_count = 16;
+        Heartrate heartrate = 17;
+        HeartrateCount heartrate_count = 18;
+        HeartrateMonitor heartrate_monitor = 19;
+        Sedentary sedentary = 20;
+        Weather weather = 21;
+        Notification notification = 22;
+        Switches switches = 23;
+        BindingInfo binding_info = 24;
+        OtaInfo ota_info = 26;
+        GpsDebug gps_debug = 27;
+        NotificationSwitches notify_sw = 28;
+        BodyTemperatureMonitor body_temperature = 29;
+        BodyTemperatureData body_temp_data = 30;
+        BodyTemperatureCount body_temp_count = 31;
+        SpO2Data spo2_data = 32;
+        SpO2Count spo2_count = 33;
+        StressData stress_data = 34;
+        StressCount stress_count = 35;
+        WashHands wash_hans = 36;
+        Remind remind_add = 37;
+        RemindDel remind_del = 38;
+        RemindCount remind_count = 39;
+        BleMac ble_mac = 40;
+        Music music = 41;
+        MusicContrl music_contrl = 42;
+        SmsReplySet sms_reply_set = 43;
+        SmsSend sms_send = 44;
+        Menstrual menstrual = 45;
+        WorkoutDetail workout_detail_t = 46;
+        WorkoutResult workout_result_t = 47;
+        Remind remind_edit = 48;
+        Remind remind_check = 49;
+        CallControl call_controll = 50;
+        WorkoutDatCnt workout_dat_cnt = 51;
+        WorkoutDetailCnt workout_detail_cnt = 52;
+        FactoryTestCmd factory_test_cmd = 53;
+        AdcDebugCmd adc_debug_cmd = 54;
+        NstDebugCmd nst_debug_cmd = 55;
+        HeartrateRealtime heartrate_realtime = 56;
+        Camera camera = 57;
+        CameraControll camera_controll = 58;
+        AgpsRequest agps_cmd = 59;
+        WatchfaceList watchface_list = 60;
+    }
+}
+
+enum WorkoutType {//运动类型定义
+    OUTDOOR_WALKING = 0;    //室外步行
+    OUTDOOR_RUNNING = 1;    //室外跑步
+    OUTDOOR_SWIMMING = 2;   //室外游泳
+    OUTDOOR_CYCLING = 3;    //室外骑行
+    CROSS_COUNTRY = 4;      //越野运动
+    HIKING = 5;             //徒步
+    CLIMBING = 6;           //攀爬登山
+
+    WORKOUT_T = 7;          //锻炼
+
+    INDOOR_WALKING = 8;     //室内步行
+    INDOOR_RUNNING = 9;     //室内跑步
+    INDOOR_SWIMMING = 10;   //室内游泳
+    INDOOR_CYCLING = 11;    //室内骑行
+    ELLIPTICAL = 12;        //椭圆机
+    ROWING_MACHINE = 13;    //划船机
+    YOGA = 14;              //瑜伽
+}
+
+enum StrokeType {//泳姿定义
+    FREESTYLE = 0;      //自由泳
+    BREASTSTROKE = 1;   //蛙泳
+    BACKSTROKE = 2;     //仰泳
+    BUTTERFLY = 3;      //蝶泳
+    DOG = 4;            //犬泳
+    ROWING = 5;         //划船机
+}
+
+message WorkoutDetail{//运动详情数据
+    enum StateType {//运动状态心率区间
+        UNKNOWN = 0;
+        NORMAL = 1;
+        WARM_UP = 2;            //热身
+        FAT_BURNING = 3;        //燃脂
+        AEROBIC = 4;            //有氧
+        ANAEROBIC = 5;          //无氧
+        LIMIT = 6;              //极限
+    }
+    uint32 id = 1;              //数据ID 与结果数据对应
+    WorkoutType type = 2;       //运动类型
+    uint32 timestamp = 3;       //时间戳
+    StateType state = 4;        //运动状态
+    uint32 cal = 5;             //卡路里
+    uint32 duration = 6;        //运动时长
+    uint32 steps = 7;           //步数
+    uint32 distance = 8;        //距离
+    uint32 hr = 9;              //心率
+    uint32 speed = 10;          //速度
+    uint32 pace = 11;           //配速
+    uint32 step_fre = 12;       //步频
+    uint32 climb = 13;          //爬升
+    uint32 stroke_count = 14;   //划水频次
+    uint32 stroke_fre = 15;     //划水频次
+    StrokeType stroke = 16;     //泳姿
+    uint32 lap = 17;            //圈数(趟数)
+    uint32 longitude = 18;      //GPS经度
+    uint32 latitude = 19;       //GPS纬度
+}
+
+message WorkoutResult{          //运动结果汇总数据
+    uint32 id = 1;              //数据ID 与详情数据对应
+
+    WorkoutType type = 2;       //运动类型
+
+    uint32 start_timestamp = 3; //开始时间戳
+    uint32 end_timestamp = 4;   //结束时间戳
+
+    uint32 goal_cal = 5;        //目标卡路里
+    uint32 goal_duration = 6;   //目标时长
+    uint32 goal_steps = 7;      //目标步数
+    uint32 goal_distance = 8;   //目标距离
+
+    uint32 cal = 9;             //总卡路里
+    uint32 duration = 10;        //总时长
+    uint32 steps = 11;          //总步数
+    uint32 distance = 12;       //总距离
+
+    uint32 hr = 13;             //平均心率
+    uint32 warm_up = 14;        //运动强度百分占比 热身
+    uint32 fat_burning = 15;    //运动强度百分占比 燃脂
+    uint32 aerobic  = 16;       //运动强度百分占比 有氧运动
+    uint32 anaerobic = 17;      //运动强度百分占比 无氧运动
+    uint32 limit = 18;          //运动强度百分占比 极限
+
+    uint32 speed = 19;          //平均速度
+    uint32 pace = 20;           //平均配速
+    uint32 step_freq = 21;      //平均步频
+
+    uint32 climb = 22;          //爬升高度
+
+    uint32 lap = 23;            //总圈数(趟数)
+    StrokeType stroke = 24;     //泳姿
+    uint32 stroke_count = 25;   //划水(划桨)次数
+    uint32 stroke_freq = 26;    //划水(划桨)频率 次每分
+
+    uint32 coor_addr =27;       //GPS路径坐标存储索引(地址)
+
+    uint32 detail_cnt =28;		//本次锻炼详情数据条数
+}
+
+message WorkoutDatCnt{
+    uint32 dat_cnt = 1;			//workout运动数据笔数
+}
+
+message WorkoutDetailCnt{
+    uint32 detail_cnt = 1;			//workout详情数据笔数
+}
+
+message Menstrual {//生理周期参数
+    uint32 menstrual_start = 1; //经期起始时间戳
+    uint32 menstrual_end = 2; //经期结束时间戳
+    uint32 fertile_start = 3; //易孕期起始时间戳
+    uint32 fertile_end = 4; //易孕期结束时间戳
+    uint32 ovulation_day = 5; //排卵日时间戳
+}
+
+message SmsSend {
+    uint32 idx = 1;     //短信编号
+    string num_id = 2; //回复号码或ID
+}
+
+message SmsReplySet {
+    message Sms {
+        uint32 idx = 1;     //短信编号
+        string content = 2; //短信内容
+    }
+    repeated Sms sms = 1;
+}
+
+message Music {
+    uint32 state = 1;       //播放状态
+    uint32 duration = 2;    //歌曲总时长
+    uint32 elapsed = 3;     //播放进度时长
+    uint32 volume = 4;      //音量
+    string title = 5;       //音乐名称
+    string player_name = 6; //播放器名称
+    string artist = 7;      //艺术家名称
+    string lyrics = 8;      //歌词
+}
+
+message MusicContrl {
+    enum Type {//音乐控制状态
+        PLAY = 0;       //播放
+        PAUSE = 1;      //暂停
+        NEXT = 2;       //下一曲
+        LAST = 3;       //上一曲
+        VOL_INCREASE = 4;//音量+
+        VOL_REDUCE = 5;//音量-
+        CHECK = 6;
+    }
+    Type type = 1;
+    uint32 volume = 2;//音量值
+}
+
+message RemindCount {
+    uint32 count = 1;       //提醒数量
+}
+
+message RemindDel {
+    uint32 id = 1;      //提醒编号
+}
+
+message Remind {
+    enum Type {
+        EAT = 0;        // 吃饭[eat]
+        PILLS = 1;      // 吃药[take pills]
+        DRINK = 2;      // 喝水[drinkwater]
+        SLEEP = 3;      // 睡觉[sleep]
+        SPORT = 4;      // 运动[sport]
+        MEETING = 5;    // 会议[meeting]
+        BILLS = 6;      //账单
+        ALARM = 7;      //闹钟
+        WALKDOG = 8;    //遛狗
+        CUSTOM = 9;     // 自定义[custom]
+    }
+    Type type = 1;          //提醒类型
+    bool sw = 2;            //提醒开关
+    uint32 timestamp = 3;   //提醒时间点
+    uint32 week_cycle = 4;  //每周重复周期
+    uint32 free_cycle = 5;  //重复周期
+    uint32 vib = 6;         //振动模式
+    uint32 id = 7;          //提醒编号
+    string name = 8;        //提醒名称
+}
+
+message BleMac {
+    string mac = 1; //设备mac地址
+}
+
+message SerialNumber {
+    string number = 1; //011120201208010112345
+}
+
+//版本号格式统一为:x.x.x
+message FactoryTestCmd{//厂测指令
+    uint32 type = 1;//测试模式
+    string fw_ver = 2; //apollo固件版本
+    string tp_ver = 3; //触摸版本
+    string font_ver = 4; //字库版本
+    string gps_ver = 5; //gps固件版本
+    uint32 temp_dif = 6;
+}
+
+message AdcDebugCmd{
+    uint32 adc_cap = 1;//电量百分比
+    uint32 adc_val = 2;//电量ADC值
+    uint32 ntc_val = 3;//NTC ADC值
+}
+
+message NstDebugCmd{
+    uint32 nst_cnt = 1;//脉冲数
+    uint32 nst_temp = 2;//NST温度值 传整 保留一位小数放大十倍
+    uint32 spl_temp = 3;//气压计温度值 传整 保留一位小数放大十倍
+    uint32 spl_pre = 4;//气压值 传整 保留一位小数放大十倍
+}
+
+//版本号格式统一为:x.x.x
+message Version {
+    string firmware = 1; //apollo固件版本
+    string gpsfw_ver = 2; //gps固件版本
+    string tpfw_ver = 3; //触摸版本
+    string font_ver = 4; //字库版本
+    string customer_code = 5;//用户id "A12" "A12_LFX" "A12_Buddha"
+}
+
+message Time {
+    uint32 stamp = 1; //时间戳
+    sint32 utc_offset = 2; //时区偏移量，单位秒
+}
+
+message Format {
+    enum Time {
+        TIME_UNSPECIFIED = 0; //不改变
+        HOUR_12 = 1; //12小时制
+        HOUR_24 = 2; //24小时制
+    }
+    Time time = 1;
+
+    enum Temperature {
+        TEMPERATURE_UNSPECIFIED = 0; //不改变
+        CENTIGRADE = 1; //摄氏度
+        FAHRENHEIT = 2; //华氏度
+    }
+    Temperature temperature = 2;
+
+    enum Distance {
+        DISTANCE_UNSPECIFIED = 0; //不改变
+        METRIC = 1; //公制
+        IMPERIAL = 2; //英制
+    }
+    Distance distance = 3;
+
+    enum Weather {
+        WEATHER_UNSPECIFIED = 0; //不改变
+        WEATHER_CENTIGRADE = 1; //摄氏度
+        WEATHER_FAHRENHEIT = 2; //华氏度
+    }
+    Weather weather = 4;
+}
+
+message Watchface {
+    uint32 id = 1; //当前表盘的id
+}
+
+message Brightness {
+    uint32 percent = 1; //屏幕亮度0~100
+}
+
+message ScreenTime {
+    uint32 value = 1; //亮屏时间（秒）。0代表不灭屏
+}
+
+message Battery {
+    uint32 percent = 1; //电池电量0~100
+}
+
+message Vibration {
+    uint32 percent = 1; //震动强度0~100
+}
+
+message Language {
+    enum Type {
+        ENGLISH = 0;
+        CHINESE_SIMPLIFIED = 1;
+        CHINESE_TRADITIONAL = 2;
+    }
+    Type type = 1;
+}
+
+message UserInfo {
+    bool male = 1; //性别，男true，女false
+    uint32 age = 2; //年龄
+    uint32 height = 3; //身高
+    uint32 weight = 4; //体重
+}
+
+message Goal {
+    uint32 step = 1; //步数目标
+    uint32 distance = 2; //距离目标（米）
+    uint32 calorie = 3; //卡路里目标（卡）
+    uint32 duration = 4; //运动时长目标（分钟）
+    uint32 sleep = 5; //睡眠目标（分钟）
+}
+
+message Activity { //单笔运动数据
+    uint32 timestamp = 1; //时间戳
+    uint32 step = 2; //步数
+    uint32 distance = 3; //距离（米）
+    uint32 duration = 4; //运动时长（分钟）
+    uint32 active_calorie = 5; //动态卡路里（卡）
+    uint32 base_calorie = 6; //静态卡路里（卡）
+}
+
+message ActivityCount {
+    uint32 value = 1; //已存运动数据条数
+}
+
+message Sleep { //单笔睡眠数据
+    uint32 timestamp = 1; //时间戳
+
+    enum Type {
+        DEEP_SLEEP = 0; //深睡
+        LIGHT_SLEEP = 1; //浅睡
+        AWAKE = 2; //醒来
+        REM = 5; //快速眼动
+        ENTER_SLEEP = 16; //进入睡眠
+        EXIT_SLEEP = 17; //退出睡眠
+    }
+    Type type = 2; //状态
+}
+
+message SleepCount {
+    uint32 value = 1; //已存睡眠数据条数
+}
+
+message Heartrate {
+    uint32 timestamp = 1; //时间戳
+    uint32 heartrate = 2; //心率
+    uint32 hrv = 3; //hrv
+    uint32 type = 4; //测量类型 自动或手动或其他
+}
+
+message HeartrateCount {
+    uint32 value = 1; //已存心率条数
+}
+
+message HeartrateMonitor { //心率监测
+    uint32 duration = 1; //监测间隔（分钟），0代表关闭
+    uint32 low_threshold = 2; //报警下限
+    uint32 high_threshold = 3; //报警上限
+    uint32 start_timestamp = 4;//监测时间段起点(秒 从0点开始计算)
+    uint32 end_timestamp = 5;//监测时间段终点(秒 从0点开始计算)
+}
+
+message HeartrateRealtime { //实时心率
+    uint32 heartrate = 1; //心率值
+}
+
+message BodyTemperatureCount {
+    uint32 value = 1; //已存温度数据条数
+}
+
+message BodyTemperatureData{//体温监测数据
+    uint32 timestamp = 1; //时间戳
+    uint32 temperature = 2; //温度
+}
+
+message SpO2Count{
+    uint32 value = 1; //已存血氧数据条数
+}
+
+message SpO2Data{//血氧监测数据
+    uint32 timestamp = 1; //时间戳
+    uint32 spo2_val = 2; //血氧值
+}
+
+message StressCount{
+    uint32 value = 1; //已存压力值数据条数
+}
+
+message StressData{//压力监测数据
+    uint32 timestamp = 1; //时间戳
+    uint32 stress = 2; //压力值
+}
+
+message BodyTemperatureMonitor { //体温监测
+    uint32 duration = 1; //监测间隔（分钟），0代表关闭
+    uint32 low_threshold = 2; //报警下限
+    uint32 high_threshold = 3; //报警上限
+    uint32 start_timestamp = 4;//监测时间段起点(秒 从0点开始计算)
+    uint32 end_timestamp = 5;//监测时间段终点(秒 从0点开始计算)
+}
+
+message Sedentary { //久坐提醒
+    uint32 duration = 1; //提醒间隔（分钟），0代表关闭
+    uint32 step_threshold = 2; //步数阈值，低于提醒
+    uint32 start_timestamp = 3;//提醒时间段起点(秒 从0点开始计算)
+    uint32 end_timestamp = 4;//提醒时间段终点(秒 从0点开始计算)
+    uint32 cycle = 5;//提醒周期(周日到周六对应bit0到bit6)
+}
+
+message WashHands{ //洗手提醒
+    uint32 duration = 1; //提醒间隔（分钟），0代表关闭
+    uint32 start_timestamp = 2;//提醒时间段起点(秒 从0点开始计算)
+    uint32 end_timestamp = 3;//提醒时间段终点(秒 从0点开始计算)
+    uint32 cycle = 4;//提醒周期(周日到周六对应bit0到bit6)
+}
+
+message Weather {
+    enum Type {
+        UNKNOWN = 0;
+        CLOUDY = 1;//阴天
+        SUNNY = 2;//晴
+        RAINY = 3;//雨
+        SNOWY = 4;//雪
+        FOG = 5;//雾
+        HAZE = 6;//雾霾
+        PARTLY = 7;//多云
+        WIND = 8;//风
+        STORM_RAIN = 9;//暴雨
+        STORM_SNOW = 10;//暴雪
+    }
+    enum TypeWind {
+        N = 0;//北
+        NNE = 1;//东北东
+        NE = 2;//东北
+        ENE = 3;//东东北
+        E = 4;//东
+        ESE = 5;//东东南
+        SE = 6;//东南
+        SSE = 7;//南东南
+        S = 8;//南
+        SSW = 9;//南西南
+        SW = 10;//西南
+        WSW = 11;//西西南
+        W = 12;//西
+        WNW = 13;//西西北
+        NW = 14;//西北
+        NNW = 15;//北西北
+    }
+    message Day {
+        sint32 index = 1; //第几天的天气。0代表当天，1代表第二天
+        Type type = 2;  //天气类型
+        sint32 temperature = 3;//温度
+        sint32 temperature_max = 4;//最高温度
+        sint32 temperature_min = 5;//最低温度
+        uint32 wind = 6;//风力
+        TypeWind wind_dir = 7;//风向
+        uint32 uv = 8;//紫外线强度
+        uint32 pm25 = 9;//PM2.5值
+        uint32 aq = 10;//空气质量
+        uint32 humidity = 11;//空气湿度(百分比)
+        uint32 rain_pro = 12;//降雨概率(百分比)
+        string city = 13;//天气所在城市名称
+        uint32 pressure = 14;//当前地区纬度气压值
+    }
+    repeated Day days = 1;
+}
+
+enum NotificationType {
+    SOCIAL = 0; //社交
+    SMS = 1; //短信
+    EMAIL = 2; //邮件
+    SCHEDULE = 3; //日程
+    INCOMING_CALL = 4; //来电
+    HANG_UP = 5; //挂断
+    MISSED_CALL = 6; //未接来电
+
+    WECHAT = 7;
+    QQ = 8;
+    WHATSAPP = 9;
+    FACEBOOK = 10;
+    TWITTER = 11;
+    GMAIL = 12;
+    SNAPECHAT = 13;
+    SKYPE = 14;
+    LINE = 15;
+    INSTAGRAM = 16;
+    TUMBLR = 17;
+    PINTEREST = 18;
+    LINKEDIN = 19;
+
+    REDDIT = 20;
+    TINDER = 21;
+    VKONTAKTE = 22;
+    AMAZON = 23;
+    FLIPKAR = 24;
+    GPAY = 25;
+    HOTSTAR = 26;
+    MESSENGER = 27;
+    NETFLIX = 28;
+    OLA = 29;
+    OUTLOOK = 30;
+    PAYTM = 31;
+    PHONEPE = 32;
+    PRIMEVIDEO = 33;
+    UBER = 34;
+    YOUTUBE = 35;
+    ZOMATO = 36;
+    SWIGGY = 37;
+}
+
+message Notification { //通知推送
+
+    NotificationType type = 1; //通知类型
+    string title = 2; //标题
+    string content = 3; //内容
+    uint32 timestamp = 4; //时间戳
+    uint32 uuid = 5; //UUID
+}
+
+message Switches { //开关
+    enum State {
+        STATE_UNSPECIFIED = 0; //不改变
+        ON = 1; //开
+        OFF = 2; //关
+    }
+    State notification = 1; //通知开关
+    State wrist_flick = 2; //抬手亮屏开关
+    State disturb = 3;//勿扰模式开关
+    State airplane_mode = 4;//飞行模式开关
+    State gps = 5;//GPS开关
+    State stress = 6;//压力检测开关
+    State vibration = 7; //震动开关
+    State basic_cal = 8; //静态卡路里开关
+    State workout_auto = 9; //运动场景自动识别开关
+}
+
+message NotificationSwitches { //推送细分开关
+    message Config {
+        NotificationType type = 1;
+        bool state = 2;
+    }
+    repeated Config configs = 1;
+}
+
+message BindingInfo { //绑定信息
+    uint32 user_id = 1; //用户id，0无效
+    bool initialized = 2; //true已初始化，false未初始化
+}
+
+message OtaInfo { //OTA信息
+    enum Type {
+        APOLLO3P = 0; //APOLLO3P固件
+        TP = 1;//触摸固件
+        HR = 2; //心率固件
+        GPSF1 = 3; //GPS固件
+        GPSF2 = 4; //GPS固件
+        GPSF3 = 5; //GPS固件
+        GPSF4 = 6; //GPS固件
+        AGPS = 7; //AGPS数据
+        PICTURE = 8; //图库
+        WATCHFACE = 9; //表盘
+    }
+    Type type = 1; //OTA固件类型
+
+    uint32 addr = 2; //存储地址
+    uint32 file_size = 3; //文件大小
+    uint32 file_crc = 4; //crc校验值
+    uint32 rx_size = 5; //已接收长度
+    string version = 6; //版本号
+    uint32 id = 7; //固件id
+    uint32 decmp_size = 8; //解压后的大小。0代表无需解压
+}
+
+message GpsDebug { //GPS测试指令
+    enum Type {
+        POWER_ON = 0;
+        POWER_OFF = 1;
+        IDLE = 2; //进入IDLE模式
+        COLD = 3;//冷启动
+        WARM = 4; //热启动
+        HOT = 5; //热启动
+        GNS_GPS = 6; //卫星系统选择GPS
+        GNS_GLO = 7; //卫星系统选择GLONASS
+        GNS_HYD_GP_GL = 8; //卫星系统选择GPS+GLONASS
+        GNS_BD = 9; //卫星系统选择北斗
+        GNS_HYD_GP_BD = 10; //卫星系统选择GPS+北斗
+        GNS_GAL = 11; //卫星系统选择Galileo
+        GNS_HYD_GP_GA = 12; //卫星系统选择GPS+Galileo
+    }
+    Type type = 1; //GPS测试操作类型
+
+}
+
+message CallControl {
+    enum Type {
+        HANG_UP = 0; //挂断
+        IGNORE = 1; //忽略
+    }
+    Type type = 1; //来电操作类型
+}
+
+message FlashRead {
+    uint32 addr = 1;
+    uint32 size = 2;
+}
+
+message Camera { //相机状态
+    enum State {
+        CLOSED = 0;
+        READY = 1;
+    }
+    State state = 1; //相机状态
+}
+
+message CameraControll { //拍照操作
+    enum Type {
+        SHOT = 0; //拍照
+    }
+    Type type = 1; //拍照操作类型
+}
+
+message AgpsRequest{//AGPS请求指令
+    enum Type{
+        AGPS_INVALID = 0;
+        AGPS_VALID = 1;
+    }
+    Type agps_flg = 1;//agps是否有效标记
+    uint32 agps_stamp = 2;//agps时间戳
+    uint32 agps_id = 3; //agps固件id
+}
+
+message WatchfaceList { //自定义和在线表盘id列表
+    repeated uint32 ids = 1; //id列表
+}

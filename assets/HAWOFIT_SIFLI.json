@@ -1,0 +1,54 @@
+{
+  "dfuService": [
+  ],
+  "services": [
+  ],
+  "otaConfig": {
+    "processor": "SIFLI",
+    "isSdkBasedOTA": true,
+    "scan": {
+      "beforeOTA": {
+        "scanInterval": 5,
+        "delayForScan": 3,
+        "maxAttemptForScan": 4
+      },
+      "afterOTA": {
+        "scanInterval": 5,
+        "delayForScan": 3,
+        "maxAttemptForScan": 6
+      }
+    },
+    "connection": {
+      "beforeOTA": {
+        "connectionTimeOut": 5,
+        "maxAttemptForConnection": 2
+      },
+      "afterOTA": {
+        "connectionTimeOut": 5,
+        "maxAttemptForConnection": 4
+      },
+      "connectWithOutScan": false,
+      "recheckIntervalWhenBandIsPaired": 10,
+      "recheckIntervalWhenBandIsUnPaired": 15
+    },
+    "dfu": {
+      "fileExtension": ".zip",
+      "isCmdReqForDFUMode": false,
+      "maxAttemptsForOTACmd": 3,
+      "willMacAddressChange": false,
+      "willMacAddressChangeWhenOTAFails": false,
+      "isUnpairRequired": false,
+      "isRestoreBondRequired": false,
+      "isRefreshServicesRequired": false,
+      "delayForDFURetry": 30,
+      "dfuRetryMaxAttempts": 2,
+      "dfuRetryMaxAttemptsInLibLevel": 0,
+      "otaDeviceName": "",
+      "isSecureDFU": true,
+      "isNordicChip": false,
+      "bandReqTimeToSettleAfterFlash": 10
+    },
+    "minBatteryPercentage": 30,
+    "commandTimeOut": 5
+  }
+}

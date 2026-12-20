@@ -1,0 +1,133 @@
+//协议版本号: V1.0.0
+//服务UUID：9900  特征值UUID:9901 , OTA通道，上位机主动发起通信
+// 	说明：（结构名开头字母: u代表固件单向发往上位机，d代表上位机单向发往固件，ud代表上位机与固件双向通信该结构）
+//	流程：  上位机根据服务器及固件版本，发起ota需求id = 9001，如果固件回应id = 9000 中e_status的accept，则可进行ota升级。
+//	上位机数据升级根据id = 9000 中 receive_bytes的大小决定是否断点续传。
+//	上位机根据id = 9001 中wait_bytes的约定, 等待固件端的回应id = 9000 中e_status的continue。
+//	上位机数据传输完成，如果固件端回应id = 9000 中e_status的crc_error ，则重新尝试此类型的id = 9001。
+//	上位机数据传输完成，如果固件端回应id = 9000 中e_status的complete ，则可以进行下一类型的id = 9001。
+//	上位机传输自定义表盘使用id = 9002，用法如id = 9002的说明
+
+syntax = "proto3";
+option java_package = "proto2java";
+//id = 9000：固件统一回应协议
+//	write request：（上位机--->固件 id：9001/9002...）	respond：(固件--->上位机 id：9000)  
+//	read  request:     不支持			respond：不支持
+message u9901_ota_respond
+{
+  uint32 request_id = 1;      //协议请求的id号
+  enum status
+  {
+    accept = 0;    //接受ota请求
+    reject = 1;      //拒绝ota请求 : 其他原因
+    reject_version_error = 2;  //拒绝ota请求 : 设备已经更新此版本
+    proceed = 3;    //请继续发送数据包
+    crc_error = 4;    //传输完成，crc校验错误
+    complete = 5;    //传输完成
+  }
+  status e_status = 2;      //设备ota状态回应
+  uint32 receive_bytes = 3;    //当前类型设备已经收到多少字节的数据
+}
+
+//id = 9001 ：ota需求
+//	write request：（上位机--->固件 id：9001）	respond：(固件--->上位机 id：9000)  
+//	read  request:     不支持			respond：不支持
+message d9901_ota_request
+{
+  enum type
+  {
+    apollo = 0;
+    stm32 = 1;
+    res = 2;
+    tp = 3;
+    hr = 4;
+    gps = 5;
+    agps = 6;
+    user_wf = 7;    //自定义表盘
+  }
+  type   e_type = 1;      //ota类型
+  string version = 2;      //该类型版本号（大小详见对应OPTIONS文件）
+  uint32 total_size = 3;      //全部类型ota数据的总字节大小
+  uint32 current_size = 4;    //当前类型ota数据的字节大小
+  uint32 crc = 5;      //当前类型ota数据的16bit的crc码
+  uint32 res_addr = 6;      //如果当前类型是res，这个res_addr是从res的bin中截取前4个字节
+  uint32 wait_bytes = 7;    //多少字节数据后等待设备数据包回应（影响ota速度: 根据手机性能调整，最高2048字节）
+  uint32 pop_up_interface = 8;    //是否弹出升级界面
+  uint32 is_test_mode = 9;    //是否是测试模式(APP、APK的正式版本一定要置0 ，工具模式才使用,工具模式用 170)
+  uint32 wf_ota_before = 10;    //自定义表盘控件位置由固件决定（0:不支持固件更改  1: 数字 2: 指针）
+}
+
+//id =9002: ota自定义表盘需求
+//	说明：ota自定义表盘 分为内置与外置，内置指是手表已经存在指定的类型type图片。只需要告知手表内置type及其内置编号built_in_id，及显示的xy坐标即可
+//	外置指的是type由上位机ota下到手表，除了显示的xy坐标，还需要告知手表type在下发bin中的存储位置及大小。
+//	write request：（上位机--->固件 id：9002）	respond：(固件--->上位机 id：9000)  
+//	read  request:     不支持			respond：不支持
+message d9901_ota_user_ui_request
+{
+  enum type
+  {
+    unknow = 0;    //未知的归类
+    background = 1;    //背景
+    number_font = 2;    //数字字体，打包0~9,固定宽高，在bin中按0~9排序
+    year = 3;      //年
+    month = 4;    //月
+    day = 5;      //日
+    hour = 6;      //时
+    minute = 7;    //分
+    second = 8;    //秒
+    hour_hand = 9;    //时针
+    minute_hand = 10;    //分针
+    second_hand = 11;    //秒针
+    home_hour_hand = 12;  //家乡时区时针
+    home_minute_hand = 13;  //家乡时区分针
+    home_second_hand = 14;  //家乡时区秒针
+    steps = 15;      //步数图标
+    steps_number_font = 16;  //步数字体
+    calorie = 17;    //卡路里
+    calorie_number_font = 18;  //卡路里字体
+    distance = 19;    //距离
+    distance_number_font = 20;  //距离 字体
+    duration = 21;    //运动时长
+    duration_number_font = 22;  //运动时长字体
+    heart_rate = 23;    //心率
+    heart_rate_number_font = 24;  //心率字体
+    weather = 25;    //天气
+    battery = 26;    //电池
+  }
+  message index
+  {
+    type e_type = 1;    //图片类型
+    uint32 font_id = 2;    //字体编号
+    uint32 built_in_id = 3;    //内置编号，如果图片是手表内置，则输入1及以上的编号，0代表不内置
+    uint32 x = 4;    //图片起始的位置：x坐标
+    uint32 y = 5;    //图片起始的位置：y坐标
+    uint32 w = 6;    //图片宽度，内置图片可以设置0
+    uint32 h = 7;    //图片高度，内置图片可以设置0
+    uint32 offset_address = 8;  //图片在bin中的偏移地址
+    uint32 size = 9;    //图片所占字节大小
+    uint32 unit_size = 10;  //图片单元(如0~9的0)所占字节大小，没有单元则为0
+    uint32 colour = 11;    //图片颜色
+  }
+  repeated index s_index = 1;    //（大小详见对应OPTIONS文件）
+  uint32 current_size = 2;    //当前类型ota数据的字节大小
+  uint32 crc = 3;      //当前类型ota数据的16bit的crc码
+  uint32 wait_bytes = 4;    //多少字节数据后等待设备数据包回应（影响ota速度: 根据手机性能调整，最高1024字节）
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

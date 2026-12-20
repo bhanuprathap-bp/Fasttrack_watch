@@ -1,0 +1,3 @@
+coil3.network.okhttp.internal.OkHttpNetworkFetcherServiceLoaderTarget
+coil3.network.ktor2.internal.KtorNetworkFetcherServiceLoaderTarget
+coil3.network.ktor3.internal.KtorNetworkFetcherServiceLoaderTarget

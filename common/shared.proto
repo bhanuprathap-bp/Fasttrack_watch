@@ -1,0 +1,156 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+import "google/protobuf/timestamp.proto";
+
+option java_package = "com.cuezen.tower.common";
+/**
+Participant meta information
+*/
+message ParticipantInfo{
+  //Participant identifier. This can be any unique id like
+  //email, uuid etc. All the downstream systems require this information
+  //for data aggregation and cue generation & delivery
+  string participant_id = 1;
+}
+
+/**
+Participant profile information
+ */
+message ProfileInfo{
+  // Unique message id
+  string id = 1;
+  // Timestamp when this discrete event was recorded
+  DiscreteEventInfo event_info = 2;
+  // Participant meta information
+  ParticipantInfo participant_info = 3;
+  // Gender
+  string gender = 9;
+}
+
+
+/**
+Source system meta information. Messages sent for ingestion from devices/other sources can use this to send information
+about the origin like client information
+
+TODO : Need to add additional details for SourceInfo
+*/
+message SourceInfo{
+  // Unique id for each message
+  string message_id = 1;
+  // Unique id for different source systems. If the message is sent by SDK or a Client API, then this will be
+  // the client information
+  string source_id = 2;
+}
+
+/**
+Event data occurrence in a period of time (cumulative)
+ */
+message CumulativeEventInfo{
+  // Timestamp when this cumulative fact started
+  google.protobuf.Timestamp started_at = 1;
+  // Timestamp when this cumulative fact ended
+  google.protobuf.Timestamp ended_at = 2;
+}
+
+/**
+Event data occurrence at a specific time (discrete)
+ */
+message DiscreteEventInfo{
+  // Timestamp when this discrete fact occurred
+  google.protobuf.Timestamp recorded_at = 1;
+}
+
+/**
+Measurement unit for BMI
+ */
+enum BMIMeasurementUnit{
+  KG_PER_SQUARE_METER = 0;
+}
+
+/**
+Measurement unit for Blood Glucose
+ */
+enum BloodGlucoseMeasurementUnit{
+  MMOL_PER_LITRE = 0;
+}
+
+/**
+Measurement unit for HeartBeat
+ */
+enum HeartBeatMeasurementUnit{
+  BPM = 0;
+  Hz = 1;
+}
+
+/**
+Measurement unit for Blood Pressure
+ */
+enum BloodPressureMeasurementUnit{
+  mmHg = 0;
+}
+
+enum NudgeDeliveryChannel{
+  MOBILE = 0;
+  EMAIL = 1;
+  SMS = 2;
+}
+
+/*
+ * Nudge Tracking Event Types. These are the different types of events that can be recorded for a nudge.
+ */
+enum NudgeTrackingType {
+  // Nudge was sent to the participant
+  NUDGE_SENT = 0;
+  // Nudge was delivered to the participant
+  NUDGE_DELIVERED = 1;
+  // Nudge delivery failed
+  NUDGE_DELIVERY_FAILED = 2;
+  // Nudge was opened by the participant
+  NUDGE_OPENED = 3;
+  // Nudge was viewed by the participant
+  NUDGE_VIEWED = 4;
+  // Nudge was clicked by the participant
+  NUDGE_CLICKED = 5;
+  // Nudge was responded to by the participant
+  NUDGE_RESPONDED = 6;
+  // Nudge was dismissed by the participant
+  NUDGE_DISMISSED = 7;
+
+}
+
+/*
+ * Nudge Feedback type is an enumeration which provides a way on how
+ * feedback needs to be collected for a specific nudge.
+ */
+enum NudgeFeedbackType {
+  // The feedback is either a thumbs up or thumbs down
+  THUMBS = 0;
+  // The feedback is a simple yes or no
+  YES_NO = 1;
+}
+
+/**
+The type of the device used by the participant to track fitness information.
+ */
+enum DeviceType {
+  // The device is a watch
+  WATCH = 0;
+  // The device is a smartphone
+  SMARTPHONE = 1;
+  // The device is a ring
+  RING = 2;
+  // The device is a scale
+  SCALE = 3;
+  // The device is a glucose monitor
+  GLUCOSE_MONITOR = 4;
+  // The device is a blood pressure monitor
+  BLOOD_PRESSURE_MONITOR = 5;
+  // The device is a thermometer
+  THERMOMETER = 6;
+  // The device is a pulse oximeter
+  PULSE_OXIMETER = 7;
+  // Other
+  OTHER = 8;
+}
+

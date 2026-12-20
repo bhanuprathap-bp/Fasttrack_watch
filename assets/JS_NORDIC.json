@@ -1,0 +1,57 @@
+{
+  "dfuService": [
+    "00001530-1212-EFDE-1523-785FEABCD123"
+  ],
+  "services": [
+      "0000fff0-0000-1000-8000-00805f9b34fb"
+  ],
+  "otaConfig": {
+    "processor": "NORDIC",
+    "isSdkBasedOTA": false,
+    "scan": {
+      "beforeOTA": {
+        "scanInterval": 5,
+        "delayForScan": 3,
+        "maxAttemptForScan": 4
+      },
+      "afterOTA": {
+        "scanInterval": 5,
+        "delayForScan": 3,
+        "maxAttemptForScan": 6
+      },
+      "willBandAdvertiseIfConnectedInOSLevel": true
+    },
+    "connection": {
+      "beforeOTA": {
+        "connectionTimeOut": 5,
+        "maxAttemptForConnection": 2
+      },
+      "afterOTA": {
+        "connectionTimeOut": 25,
+        "maxAttemptForConnection": 15
+      },
+      "connectWithOutScan": false,
+      "recheckIntervalWhenBandIsPaired": 30,
+      "recheckIntervalWhenBandIsUnPaired": 35
+    },
+    "dfu": {
+      "fileExtension": ".zip",
+      "isCmdReqForDFUMode": true,
+      "maxAttemptsForOTACmd": 3,
+      "willMacAddressChange": true,
+      "willMacAddressChangeWhenOTAFails": false,
+      "isUnpairRequired": false,
+      "isRestoreBondRequired": false,
+      "isRefreshServicesRequired": false,
+      "delayForDFURetry": 5,
+      "dfuRetryMaxAttempts": 2,
+      "dfuRetryMaxAttemptsInLibLevel": 0,
+      "otaDeviceName": "Dfu",
+      "isSecureDFU": true,
+      "isNordicChip": true,
+      "bandReqTimeToSettleAfterFlash": 20
+    },
+    "minBatteryPercentage": 35,
+    "commandTimeOut": 5
+  }
+}

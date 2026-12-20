@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+option java_package = "com.tita.oke.data.pt3";
+option java_multiple_files = true;
+
+// stt请求消息
+message SttReq {
+  // 0:音频流 1:切换语言 2:stop
+  int32 event = 1;
+  // 请求中的 messageId，用于标识本次返回数据属于哪个请求
+  string messageId = 2;
+  // 返回的音频数据（原始二进制数据）
+  bytes audioData = 3;
+  //当前句子音频流序列 从小到大排序 从1开始
+  int32 audioSort = 4;
+}
+
+
+// stt相应消息
+message SttResp {
+  // 请求中的 messageId，用于标识本次返回数据属于哪个请求
+  string messageId = 1;
+  // 识别内容
+  string content = 2;
+  // 状态 0:mid 1:end
+  int32 status = 3;
+  //当前句子音频流序列 从小到大排序 从1开始
+  int32 contentSort = 4;
+}

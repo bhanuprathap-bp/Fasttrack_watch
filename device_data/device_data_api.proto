@@ -1,0 +1,17 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "google/protobuf/empty.proto";
+import "device_data/device_data.proto";
+
+option java_package = "com.cuezen.tower.device";
+
+/**
+Send device data for processing. This data can include
+data for different tracking activities like Steps, Sleep
+or Observations like HeartBeat, BMI etc
+ */
+service DeviceDataService {
+  rpc LogDeviceData (DeviceDataRequest) returns (google.protobuf.Empty);
+}

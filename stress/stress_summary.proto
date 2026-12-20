@@ -1,0 +1,27 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "common/shared.proto";
+
+option java_package = "com.cuezen.tower.stress";
+
+/*
+ * Stress message is used to capture the stress summary of a participant
+  * in a given time period.
+ */
+message StressSummary{
+  // Unique message id
+  string id = 1;
+  // Timestamp when this cumulative event started & ended
+  CumulativeEventInfo event_info = 2;
+  // Participant meta information
+  ParticipantInfo participant_info = 3;
+
+  // Minimum stress value in the given time period (in the range of 0-100)
+  int32 min_stress_value = 9;
+  // Maximum stress value in the given time period (in the range of 0-100)
+  int32 max_stress_value = 10;
+  // Average stress value in the given time period (in the range of 0-100)
+  int32 avg_stress_value = 11;
+}

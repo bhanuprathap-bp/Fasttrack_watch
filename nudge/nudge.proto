@@ -1,0 +1,63 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "google/protobuf/timestamp.proto";
+import "common/shared.proto";
+
+option java_package = "com.cuezen.tower.nudge";
+
+
+/*
+   This message represents a nudge sent to a participant through various channels.
+*/
+message NudgeMessage{
+  // Unique Identifier for the Nudge
+  string id = 1;
+  // The participant id
+  string participant_id = 2;
+  // Channel through which the nudge is sent (e.g. PUSH, SMS, EMAIL)
+  NudgeDeliveryChannel channel = 3;
+  // Heading or Subject of the nudge
+  string title = 4;
+  // Actual content of the nudge message(limited to 300 characters)
+  string content = 5;
+  // Push notification text or preview text for other channels
+  string notification = 6;
+  // Rank associated with the nudge. This is used to prioritize the nudge delivery
+  int32 rank = 7;
+  // The date and time when the nudge should be sent
+  google.protobuf.Timestamp recommended_send_date = 8;
+  // Feedback type associated with the message
+  NudgeFeedbackType feedback_type = 9;
+}
+
+message NudgeQueryResponse {
+  repeated NudgeMessage nudge_messages = 1;
+}
+
+
+/*
+ NudgeQueryRequest is the request message for fetching the nudges.
+ This includes the channel and the target date for which the nudges are fetched
+ */
+message NudgeQueryRequest{
+  // Channel through which the nudge is sent (e.g. PUSH, SMS, EMAIL)
+  NudgeDeliveryChannel channel = 1;
+  // The target date in yyyy-mm-dd format for which the nudges are fetched
+  string target_date = 2;
+  // The limit of the number of nudges to be fetched
+  int32 limit = 3;
+}
+
+/*
+ NudgeQueryByParticipantRequest is the request message for fetching the nudges by participant.
+ This includes the channel, the date range and the participant id
+ */
+message NudgeQueryByParticipantRequest{
+  //NugetQueryRequest message, includes the channel and the date range
+  NudgeQueryRequest query_request = 1;
+  // the participant id
+  string participant_id = 2;
+}
+

@@ -1,0 +1,54 @@
+syntax = "proto3";
+package nudgestream.schema.tower;
+option java_multiple_files = true;
+
+import "common/shared.proto";
+
+option java_package = "com.cuezen.tower.physicalactivity";
+
+//ToDo:: We can define optional fields.
+//Refer: https://protobuf.dev/programming-guides/proto3/#field-labels
+//Currently facing issue with the maven plugin in using the optional fields.
+
+/* PhysicalActivity sessions, during which a participant engages in a type of sport, exercise, or workout. */
+message PhysicalActivitySession{
+  // Unique message id
+  string id = 1;
+  // Timestamp when this cumulative event started & ended
+  CumulativeEventInfo event_info = 2;
+  // Participant meta information
+  ParticipantInfo participant_info = 3;
+
+  // The type of workout, e.g. run, soccer, yoga.
+  string workout_type = 9;
+
+  // Calories burnt during the workout in kcal
+  int32 total_calories_burnt = 10;
+  // Basal calories burnt during the workout in kcal
+  int32 basal_calories_burnt = 11;
+  // Active calories burnt during the workout in kcal
+  int32 active_calories_burnt = 12;
+
+  // Distance covered during workout in meters
+  int32 distance = 13;
+  // Average speed during work in m/s
+  int32 avg_speed = 14;
+  // Steps taken during the workout
+  int32 steps = 15;
+
+  // Minutes spent being sedentary
+  int32 sedentary_intensity_duration = 16;
+  // Minutes spend in light intensity workout
+  int32 light_intensity_duration = 17;
+  // Minutes spent in moderate intensity workout
+  int32 moderate_intensity_duration = 18;
+  // Minutes spend in vigorous intensity workout
+  int32 vigorous_intensity_duration = 19;
+
+  // Average heart rate during workout
+  int32 avg_heart_rate = 20;
+
+  // VO2max, the maximal oxygen consumption during the workout.
+  int32 vo2Max_value = 21;
+}
+
